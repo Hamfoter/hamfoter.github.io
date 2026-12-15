@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eray Ozdemir — Engineering Portfolio</title>
+<meta name="description" content="Mechanical CAD portfolio of Eray Ozdemir: 2D technical drawing, 3D mechanical design, building design and HVAC.">
+<meta property="og:title" content="Eray Ozdemir — Engineering Portfolio">
+<meta property="og:description" content="From drawing to model, from model to analysis.">
+<meta property="og:image" content="closed-office-plan.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1014; --bg2:#12161c; --card:#161b22; --line:#232a33;
+    --text:#e8eaed; --muted:#9aa4b0; --dim:#6b7580;
+    --cad:#5b9bd5; --sw:#e07a4f; --bim:#4fa37a; --fea:#d9a441;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(13,16,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:var(--mono);font-size:14px;text-decoration:none;letter-spacing:.02em}
+  .brand b{color:var(--cad);font-weight:500}
+  .links{display:flex;gap:26px}
+  .links a{font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none}
+  .links a:hover{color:var(--text)}
+  @media(max-width:720px){.links{gap:14px}.links a:nth-child(n+4){display:none}}
+
+  /* hero */
+  header.hero{padding:110px 0 90px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.04em}
+  .eyebrow .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bim);margin-right:8px;box-shadow:0 0 0 4px rgba(79,163,122,.15)}
+  h1{font-size:clamp(44px,8vw,88px);line-height:1.02;margin:22px 0 18px;letter-spacing:-.03em;font-weight:700}
+  .lead{font-size:clamp(18px,2.2vw,22px);color:var(--muted);max-width:640px;margin:0 0 34px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:13px;padding:12px 18px;border-radius:8px;text-decoration:none;border:1px solid var(--line);background:var(--card)}
+  .btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .btn:hover{border-color:var(--muted)}
+  .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
+  .tag{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+  .tag i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+
+  section{padding:96px 0;border-bottom:1px solid var(--line)}
+  .sh{display:flex;align-items:baseline;gap:16px;margin-bottom:40px}
+  .sh .n{font-family:var(--mono);font-size:13px;color:var(--dim)}
+  h2{font-size:clamp(28px,4vw,40px);margin:0;letter-spacing:-.02em}
+  h3{font-size:22px;margin:0 0 8px;letter-spacing:-.01em}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .skill .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .skill h3{font-size:18px;margin:10px 0 4px}
+  .skill p{margin:0 0 16px;color:var(--muted);font-size:14px}
+  .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+  .bar span{display:block;height:100%;border-radius:6px}
+
+  /* work */
+  .group{margin-top:64px}
+  .group:first-of-type{margin-top:0}
+  .gh{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .gh .sw{width:28px;height:3px;border-radius:3px}
+  .gh b{color:var(--text);font-weight:500}
+  .feature{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px}
+  .feature .img{background:#fff;cursor:zoom-in;display:flex;align-items:center}
+  .feature .body{padding:28px 28px 28px 0}
+  .feature p{color:var(--muted);margin:0 0 16px}
+  .feature ul{margin:0 0 18px;padding-left:18px;color:var(--muted);font-size:15px}
+  .feature li{margin:4px 0}
+  .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-family:var(--mono);font-size:12px;color:var(--dim);margin:0 0 20px}
+  .meta dd{margin:0;color:var(--text)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .chip{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  @media(max-width:880px){.feature{grid-template-columns:1fr}.feature .body{padding:0 24px 24px}}
+
+  .soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .ph{border:1px dashed #2f3844;border-radius:12px;padding:22px;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,255,255,.015) 10px 20px)}
+  .ph .st{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+  .ph h3{font-size:17px;margin:10px 0 6px}
+  .ph p{margin:0;color:var(--muted);font-size:14px}
+
+  /* roadmap */
+  .road{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+  .road li{position:relative;padding:0 0 26px 28px}
+  .road li::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--dim)}
+  .road li.done::before{background:var(--bim);border-color:var(--bim)}
+  .road li.now::before{border-color:var(--fea)}
+  .road .k{font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .road .t{font-weight:600}
+  .road .s{font-family:var(--mono);font-size:11px;margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .road li.done .s{color:var(--bim);border-color:rgba(79,163,122,.4)}
+  .road li.now .s{color:var(--fea);border-color:rgba(217,164,65,.4)}
+
+  /* about / contact */
+  .two{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+  @media(max-width:820px){.two{grid-template-columns:1fr}}
+  .about p{color:var(--muted);font-size:17px;margin:0 0 16px}
+  .facts{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .facts dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:14px}
+  .facts dt{font-family:var(--mono);font-size:12px;color:var(--dim);padding-top:2px}
+  .facts dd{margin:0}
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .contact>a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none}
+  .contact>a:hover{border-color:var(--muted)}
+  .contact .l{font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .contact .v{font-size:16px;margin-top:4px;word-break:break-all}
+  footer{padding:40px 0 60px;color:var(--dim);font-family:var(--mono);font-size:12px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(5,7,10,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-height:92vh;max-width:96vw;background:#fff;border-radius:6px}
+  .lb .cap{position:fixed;bottom:18px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+ .img:focus-visible{outline:3px solid #38bdf8} @media(max-width:540px){.links a:nth-child(n+2){display:none}.feature .body{padding:16px}.meta{overflow-wrap:anywhere}h1{font-size:clamp(36px,10vw,52px)}} </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">eray<b>.</b>ozdemir</a>
+    <div class="links">
+      <a href="#work">work</a><a href="#skills">skills</a><a href="#roadmap">roadmap</a><a href="#about">about</a><a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>Mechanical CAD portfolio · 2026 · Toronto, ON</div>
+    <h1>Eray Ozdemir</h1>
+    <p class="lead">I use AutoCAD to draw mechanical equipment and building systems. Explore the air path through a centrifugal fan and the outdoor air layout for a 200 m&sup2; office.</p>
+    <div class="btns">
+      <a class="btn primary" href="#work">View work →</a>
+      <a class="btn" href="closed-office-M-101.pdf" target="_blank" rel="noopener">Latest sheet · M-101 (PDF)</a>
+    </div>
+    <div class="tags">
+      <span class="tag"><i style="background:var(--cad)"></i>AutoCAD</span>
+      <span class="tag"><i style="background:var(--sw)"></i>SolidWorks</span>
+      <span class="tag"><i style="background:var(--bim)"></i>Revit · Revit MEP</span>
+      <span class="tag"><i style="background:var(--fea)"></i>ANSYS · Excel</span>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sh"><span class="n">01</span><h2>Selected work</h2></div>
+
+    <!-- 2D -->
+    <div class="group">
+      <div class="gh"><span class="sw" style="background:var(--cad)"></span><b>2D Technical Drawing</b> · AutoCAD</div>
+
+      <article class="feature">
+        <div class="img" data-full="closed-office-plan.jpg" data-cap="Closed-plan office · floor plan with M-02 outdoor-air concept">
+          <img src="closed-office-plan.jpg" alt="Floor plan of a 200 m² closed-plan office with HVAC symbols and outdoor air table" loading="lazy">
+        </div>
+        <div class="body">
+          <h3>200 m² closed-plan office</h3>
+          <p>A 14.1 × 14.1 m office for about 20 people: nine closed offices, meeting room, kitchen, reception and two accessible washrooms. The same sheet shows an outdoor-air (M-02) concept for every zone.</p>
+          <ul>
+            <li>Room layout with furniture, doors, windows and full dimension chains</li>
+            <li>Two barrier-free washrooms with 1500 mm turning circles, accessible reception counter and power door operator</li>
+            <li>East-corridor emergency exit; kitchen kept away from the washrooms</li>
+            <li>Supply, relief, exhaust and sensor layout, with an outdoor-air table (Vbz = Rp·P + Ra·A)</li>
+            <li>A3 sheet at 1:100 with title block, north arrow and scale bar</li>
+          </ul>
+          <dl class="meta"><dt>Tool</dt><dd>AutoCAD 2027 · AutoLISP</dd><dt>Sheet</dt><dd>M-101 · A3 · 1:100</dd><dt>Status</dt><dd>Concept · Rev C</dd></dl>
+          <div class="chips"><span class="chip">Layers</span><span class="chip">Dimensioning</span><span class="chip">Hatching</span><span class="chip">Plot to PDF</span><span class="chip">Barrier-free design</span></div>
+          <div class="actions">
+            <a class="btn" href="closed-office-M-101.pdf" target="_blank" rel="noopener">Open sheet (PDF)</a>
+            <a class="btn" href="#" data-open="closed-office-sheet.jpg" data-cap="Sheet M-101 · A3 · 1:100">Full sheet preview</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="img" data-full="air-fan.jpg" data-cap="Air fan · centrifugal fan in a duct">
+          <img src="air-fan.jpg" alt="Drawing of a centrifugal air fan with a 24-blade impeller inside a duct" loading="lazy">
+        </div>
+        <div class="body">
+          <h3>Centrifugal fan</h3>
+          <p>A centrifugal fan in a duct section: a 24-blade impeller (Ø680) in a volute casing, with filters at the inlet and outlet. The overall size is 1080 × 730 mm.</p>
+          <ul>
+            <li>Blade pattern built with polar arrays</li>
+            <li>Filter hatching and dimension styles</li>
+            <li>Laid out on A4 at 1:8</li>
+          </ul>
+          <dl class="meta"><dt>Tool</dt><dd>AutoCAD</dd><dt>Sheet</dt><dd>A4 · 1:8</dd></dl>
+          <div class="chips"><span class="chip">Arrays</span><span class="chip">Hatching</span><span class="chip">Dimension styles</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- 3D -->
+    <div class="group">
+      <div class="gh"><span class="sw" style="background:var(--sw)"></span><b>3D Mechanical Design</b> · SolidWorks</div>
+      <div class="soon">
+        <div class="ph"><span class="st">In progress</span><h3>Air handling unit (AHU)</h3><p>Fan, coils, filters and casing for the unit that serves the office.</p></div>
+        <div class="ph"><span class="st">Planned</span><h3>Centrifugal pump</h3><p>Impeller, volute and shaft assembly, with exploded views.</p></div>
+        <div class="ph"><span class="st">Planned</span><h3>Technical drawings</h3><p>Part and assembly drawings with a bill of materials.</p></div>
+      </div>
+    </div>
+
+    <!-- BIM -->
+    <div class="group">
+      <div class="gh"><span class="sw" style="background:var(--bim)"></span><b>Building Design</b> · Revit · Revit MEP · Excel</div>
+      <div class="soon">
+        <div class="ph"><span class="st">Planned</span><h3>3D building model</h3><p>The closed-plan office as a full Revit model, with sheets and renders.</p></div>
+        <div class="ph"><span class="st">Planned</span><h3>HVAC ductwork &amp; piping</h3><p>Supply and return ducts from the AHU, diffusers and duct sizing.</p></div>
+        <div class="ph"><span class="st">Planned</span><h3>Heating &amp; cooling loads</h3><p>Room-by-room load calculation in Excel, linked to the outdoor-air table.</p></div>
+      </div>
+    </div>
+
+    <!-- Analysis -->
+    <div class="group">
+      <div class="gh"><span class="sw" style="background:var(--fea)"></span><b>Engineering Analysis</b> · ANSYS</div>
+      <div class="soon">
+        <div class="ph"><span class="st">Planned</span><h3>Office airflow (CFD)</h3><p>Velocity and air distribution from the supply diffusers.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sh"><span class="n">02</span><h2>Skills &amp; focus</h2></div>
+    <div class="skills">
+      <div class="skill"><div class="top"><span>2D Technical Drawing</span></div><h3>AutoCAD</h3><p>Floor plans, mechanical drawings, layouts and AutoLISP automation.</p></div>
+      <div class="skill"><div class="top"><span>3D Mechanical Design</span></div><h3>SolidWorks</h3><p>Parts, assemblies and drawings for HVAC equipment.</p></div>
+      <div class="skill"><div class="top"><span>Building Design</span></div><h3>Revit</h3><p>Building models, sheets and renders.</p></div>
+      <div class="skill"><div class="top"><span>Building Systems</span></div><h3>Revit MEP</h3><p>Ductwork, piping and HVAC systems.</p></div>
+      <div class="skill"><div class="top"><span>Engineering Analysis</span></div><h3>ANSYS</h3><p>Airflow (CFD) studies of the HVAC design.</p></div>
+    </div>
+    <p class="mono" style="color:var(--dim);font-size:12px;margin-top:16px">The drawings above use AutoCAD. The remaining tools are part of my project roadmap.</p>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="sh"><span class="n">03</span><h2>Project roadmap</h2></div>
+    <p style="color:var(--muted);max-width:640px;margin:-16px 0 36px">One office building, carried from a 2D plan to a full HVAC design and analysis.</p>
+    <ol class="road">
+      <li class="done"><span class="k">01</span> <span class="t">AutoCAD · 200 m² office floor plan</span><span class="s">done</span></li>
+      <li class="now"><span class="k">02</span> <span class="t">SolidWorks · Air handling unit (AHU)</span><span class="s">next</span></li>
+      <li><span class="k">03</span> <span class="t">SolidWorks · Centrifugal pump</span><span class="s">planned</span></li>
+      <li><span class="k">04</span> <span class="t">Revit · 3D model of the building</span><span class="s">planned</span></li>
+      <li><span class="k">05</span> <span class="t">Revit MEP · HVAC and piping</span><span class="s">planned</span></li>
+      <li><span class="k">06</span> <span class="t">Excel · Heating and cooling loads</span><span class="s">planned</span></li>
+      <li><span class="k">07</span> <span class="t">ANSYS · Airflow analysis</span><span class="s">planned</span></li>
+      <li><span class="k">08</span> <span class="t">Portfolio · Renders and drawings</span><span class="s">planned</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sh"><span class="n">04</span><h2>About</h2></div>
+    <div class="two">
+      <div class="about">
+        <p>I am Eray Ozdemir, a Toronto-based CAD designer interested in junior mechanical drafting roles.</p>
+        <p>I’m most interested in how buildings work: how air and water move through them and how to design that clearly on paper and in 3D. Each project here takes the same office one step further, from a 2D plan to equipment models, a building model and an airflow study.</p>
+        <p>This site grows as each stage is finished.</p>
+      </div>
+      <div class="facts">
+        <dl>
+          <dt>Based in</dt><dd>Toronto, ON</dd>
+          <dt>Focus</dt><dd>Mechanical drafting &amp; HVAC</dd>
+          <dt>Software</dt><dd>AutoCAD, SolidWorks, Revit, Revit MEP, ANSYS, Excel</dd>
+          <dt>Languages</dt><dd>English, Turkish</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:0">
+  <div class="wrap">
+    <div class="sh"><span class="n">05</span><h2>Contact</h2></div>
+    <p style="color:var(--muted);margin:-16px 0 30px">I’d be glad to talk about any of these projects.</p>
+    <div class="contact" id="contact-cards"></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Eray Ozdemir</span><span>Built with plain HTML · hosted on GitHub Pages</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image preview"><img alt=""><div class="cap"></div></div>
+
+<script>
+  /* ── Edit your details here ───────────────────────────── */
+  const CONFIG = {
+    program:  "",   // e.g. "Mechanical Engineering Technology"
+    email:    "",   // e.g. "eray@example.com"
+    linkedin: "",   // e.g. "https://www.linkedin.com/in/your-name"
+    github:   "https://github.com/Hamfoter"    // e.g. "https://github.com/your-name"
+  };
+  /* ─────────────────────────────────────────────────────── */
+
+  if (CONFIG.program) document.getElementById('program').textContent = 'Seneca Polytechnic · ' + CONFIG.program;
+  const cards = [];
+  if (CONFIG.email)    cards.push(['Email', CONFIG.email, 'mailto:' + CONFIG.email]);
+  if (CONFIG.linkedin) cards.push(['LinkedIn', CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/, ''), CONFIG.linkedin]);
+  if (CONFIG.github)   cards.push(['GitHub', CONFIG.github.replace(/^https?:\/\//, ''), CONFIG.github]);
+  cards.push(['Latest sheet', 'M-101 · Closed-plan office (PDF)', 'closed-office-M-101.pdf']);
+  const box = document.getElementById('contact-cards');
+  cards.forEach(([l, v, h]) => {
+    const a = document.createElement('a');
+    a.href = h; if (!h.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; }
+    a.innerHTML = '<div class="l"></div><div class="v"></div>';
+    a.querySelector('.l').textContent = l; a.querySelector('.v').textContent = v;
+    box.appendChild(a);
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const lb = document.getElementById('lb'), lbi = lb.querySelector('img'), lbc = lb.querySelector('.cap');
+  function openLB(src, cap){ lbi.src = src; lbi.alt = cap || ''; lbc.textContent = cap || ''; lb.classList.add('open'); }
+  document.querySelectorAll('[data-full]').forEach(el => el.addEventListener('click', () => openLB(el.dataset.full, el.dataset.cap)));
+  document.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openLB(el.dataset.open, el.dataset.cap); }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+<script>document.querySelectorAll("[data-full]").forEach(e=>{e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-label","Enlarge "+e.dataset.cap);e.onkeydown=k=>{if(k.key==="Enter"||k.key===" "){k.preventDefault();e.click()}}})</script></body>
+</html>
