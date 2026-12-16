@@ -147,8 +147,16 @@ section,footer{background:#eaf7ffb8}
 #mpac button:hover{background:var(--bg2)}#mpac button[aria-pressed=true]{background:#083859;color:white}
 #mp-pdf{margin-top:8px}
 @media(max-width:850px){.mp-grid{grid-template-columns:1fr}}.about a{color:var(--cad)} .facts dd{min-width:0;overflow-wrap:anywhere}header.hero{padding:clamp(48px,6vw,84px) 0;scroll-margin-top:60px}.hero .lead{max-width:665px;margin-bottom:14px;line-height:1.5}.intro{max-width:645px;font-size:17px;color:var(--muted);margin:0 0 26px}.profile{margin-top:22px}.profile summary{cursor:pointer;font-size:15px;font-weight:600;width:fit-content}.profile .two{margin-top:16px;background:#f5fbffed;padding:24px;border-radius:12px}.hero .tags{margin-top:26px}@media(max-width:540px){.links a:nth-child(2){display:block}.profile .two{padding:14px}.facts dl{grid-template-columns:1fr}.hero .eyebrow{font-size:11px}}
+#office{scroll-margin-top:78px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.office-title{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:clamp(16px,3vw,34px)}
+.office-title small{font:12px var(--mono);color:var(--cad);letter-spacing:1px}
+.office-title h3{font-size:clamp(24px,3vw,36px);margin:4px 0;letter-spacing:-1px}
+#office .feature{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+#office h4{font-size:21px;line-height:1.3;margin:0 0 12px}
+#office .img img{width:100%}
+@media(max-width:880px){#office .body{padding:0 18px 20px}}
 </style>
-</head>
+<style>button[data-level] b{font:600 12px var(--mono,monospace);white-space:nowrap}#mpac button[data-level],.pair button[data-level]{display:grid;grid-template-columns:50px 1fr auto;text-align:left;gap:9px;line-height:1.35}#mpac button[data-level] span,.pair button[data-level] span{font-size:11px}@media(max-width:440px){#mpac button[data-level],.pair button[data-level]{font-size:13px;gap:5px;padding:12px 7px;grid-template-columns:42px 1fr auto}button[data-level] b{font-size:11px}}</style></head>
 <body>
 
 <nav>
@@ -204,13 +212,13 @@ section,footer{background:#eaf7ffb8}
     <div class="sh"><span class="n">01</span><h2>Selected work</h2></div><article id="mpac">
 <div class="mp-head"><div><small>MPAC &nbsp; / &nbsp; MISSISSAUGA, ON</small><h3>6925 Century Avenue</h3></div><a class="btn primary" href="mpac-tower-3d.html" target="_blank" rel="noopener">Explore in 3D ↗</a></div>
 <p>I used the existing layouts on levels 1 and 5 as references for three office concepts. The central core stays in place as the work shifts from client meetings to team projects and quiet individual work.</p>
-<div class="mp-grid"><a id="mp-view" href="MPAC_A-103.pdf" target="_blank" rel="noopener"><img id="mp-img" src="mp3.png" alt="A-103 Project studio floor plan"></a><div><small>FLOOR PLANS &nbsp; / &nbsp; SELECT A LEVEL</small>
-<button type="button" aria-pressed="false" data-level="1"><b>01</b> Lobby & Unit 1 <span>Existing</span></button>
-<button type="button" aria-pressed="false" data-level="2"><b>02</b> Client services <span>Concept</span></button>
-<button type="button" aria-pressed="true" data-level="3"><b>03</b> Project studio <span>Concept</span></button>
-<button type="button" aria-pressed="false" data-level="4"><b>04</b> Focused work <span>Concept</span></button>
-<button type="button" aria-pressed="false" data-level="5"><b>05</b> Open office <span>Existing</span></button>
-<a id="mp-pdf" class="btn" href="MPAC_A-103.pdf" target="_blank" rel="noopener">Open A-103 PDF ↗</a></div></div></article>
+<div class="mp-grid"><a id="mp-view" href="MPAC_A-101.pdf" target="_blank" rel="noopener"><img id="mp-img" src="mp1.png" alt="A-101 Lobby and Unit 1 floor plan"></a><div><small>2D FLOOR PLANS &nbsp; / &nbsp; A-101 – A-105</small>
+<button type="button" aria-pressed="true" data-level="1"><b>A-101</b> Lobby & Unit 1 <span>Existing</span></button>
+<button type="button" aria-pressed="false" data-level="2"><b>A-102</b> Client services <span>Concept</span></button>
+<button type="button" aria-pressed="false" data-level="3"><b>A-103</b> Project studio <span>Concept</span></button>
+<button type="button" aria-pressed="false" data-level="4"><b>A-104</b> Focused work <span>Concept</span></button>
+<button type="button" aria-pressed="false" data-level="5"><b>A-105</b> Open office <span>Existing</span></button>
+<a aria-live="polite" id="mp-pdf" class="btn" href="MPAC_A-101.pdf" target="_blank" rel="noopener">Open A-101 PDF ↗</a></div></div></article>
 <script>
 const levels=document.querySelectorAll('#mpac button');
 levels.forEach(b=>b.onclick=()=>{
@@ -223,16 +231,12 @@ pdf.textContent='Open A-10'+i+' PDF ↗';
 });
 </script>
 
-    <!-- 2D -->
-    <div class="group">
-      <div class="gh"><span class="sw" style="background:var(--cad)"></span><b>2D Technical Drawing</b> · AutoCAD</div>
-
-      <article class="feature">
+    <article id="office"><div class="office-title"><div><small>BUILDING SYSTEMS &nbsp; / &nbsp; OFFICE STUDY</small><h3>200 m² closed-plan office</h3></div><a class="btn primary" href="office-3d.html" target="_blank" rel="noopener">Explore in 3D ↗</a></div><div class="feature">
         <div class="img" data-full="closed-office-plan.jpg" data-cap="Closed-plan office · floor plan with M-02 outdoor-air concept">
           <img src="closed-office-plan.jpg" alt="Floor plan of a 200 m² closed-plan office with HVAC symbols and outdoor air table" loading="lazy">
         </div>
         <div class="body">
-          <h3>200 m² closed-plan office</h3>
+          <h4>2D floor plan &amp; outdoor air</h4>
           <p>A 14.1 × 14.1 m office for about 20 people: nine closed offices, meeting room, kitchen, reception and two accessible washrooms. The same sheet shows an outdoor-air (M-02) concept for every zone.</p>
           <ul>
             <li>Room layout with furniture, doors, windows and full dimension chains</li>
@@ -244,11 +248,35 @@ pdf.textContent='Open A-10'+i+' PDF ↗';
           <dl class="meta"><dt>Tool</dt><dd>AutoCAD 2027 · AutoLISP</dd><dt>Sheet</dt><dd>M-101 · A3 · 1:100</dd><dt>Status</dt><dd>Concept · Rev C</dd></dl>
           <div class="chips"><span class="chip">Layers</span><span class="chip">Dimensioning</span><span class="chip">Hatching</span><span class="chip">Plot to PDF</span><span class="chip">Barrier-free design</span></div>
           <div class="actions">
-            <a class="btn" href="closed-office-M-101.pdf" target="_blank" rel="noopener">Open sheet (PDF)</a>
+            <a class="btn" href="closed-office-M-101.pdf" target="_blank" rel="noopener">Open M-101 PDF ↗</a>
             <a class="btn" href="#" data-open="closed-office-sheet.jpg" data-cap="Sheet M-101 · A3 · 1:100">Full sheet preview</a>
           </div>
         </div>
-      </article>
+      </div><div class="feature">
+        <a class="img" href="office-3d.html" target="_blank" rel="noopener" style="cursor:pointer" aria-label="Open the interactive 3D model">
+          <img src="office-3d.jpg" style="width:100%;height:auto;object-fit:contain" alt="Interactive 3D model of the 200 m² office with HVAC ducts, diffusers and water and drain pipes" loading="lazy">
+        </a>
+        <div class="body">
+          <h4>3D model · HVAC &amp; plumbing</h4>
+          <p>Walk through the office or switch to a plan view. Toggle the HVAC and plumbing layers to compare the routes with sheet M-101.</p>
+          <ul>
+            <li>Room sizes and the 37 HVAC devices taken from sheet M-101</li>
+            <li>Supply ducts from an AHU, supply diffusers, relief grilles, exhaust fans and sensors</li>
+            <li>Domestic cold and hot water with a water heater, meter and backflow preventer</li>
+            <li>Sanitary drain to the sewer, floor drains, cleanout and roof vents</li>
+            <li>Overview, walk, plan and auto-tour views; works on phones</li>
+          </ul>
+          <dl class="meta"><dt>Built with</dt><dd>three.js · plan data from AutoCAD</dd><dt>Controls</dt><dd>H = HVAC · P = plumbing · 1–4 = views</dd><dt>Status</dt><dd>Concept · schematic routing</dd></dl>
+          <div class="chips"><span class="chip">3D visualisation</span><span class="chip">HVAC layout</span><span class="chip">Plumbing</span><span class="chip">Walkthrough</span></div>
+          <div class="actions">
+            <a class="btn primary" href="office-3d.html" target="_blank" rel="noopener">Open 3D model →</a>
+          </div>
+        </div>
+      </div></article>
+    <div class="group">
+      <div class="gh"><span class="sw" style="background:var(--cad)"></span><b>2D Technical Drawing</b> · AutoCAD</div>
+
+      
 
       <article class="feature">
         <div class="img" data-full="air-fan.jpg" data-cap="Air fan · centrifugal fan in a duct">
@@ -281,27 +309,7 @@ pdf.textContent='Open A-10'+i+' PDF ↗';
     <!-- BIM -->
     <div class="group">
       <div class="gh"><span class="sw" style="background:var(--bim)"></span><b>Building Design</b> · Revit · Revit MEP · Excel</div>
-      <article class="feature">
-        <a class="img" href="office-3d.html" target="_blank" rel="noopener" style="cursor:pointer" aria-label="Open the interactive 3D model">
-          <img src="office-3d.jpg" style="width:100%;height:100%;object-fit:cover" alt="Interactive 3D model of the 200 m² office with HVAC ducts, diffusers and water and drain pipes" loading="lazy">
-        </a>
-        <div class="body">
-          <h3>Office in 3D · HVAC &amp; plumbing</h3>
-          <p>The same 200 m² office as an interactive 3D model you can orbit, walk through and view as a plan. HVAC and plumbing layers sit on top of the building and can be turned on and off.</p>
-          <ul>
-            <li>Room sizes and the 37 HVAC devices taken from sheet M-101</li>
-            <li>Supply ducts from an AHU, supply diffusers, relief grilles, exhaust fans and sensors</li>
-            <li>Domestic cold and hot water with a water heater, meter and backflow preventer</li>
-            <li>Sanitary drain to the sewer, floor drains, cleanout and roof vents</li>
-            <li>Overview, walk, plan and auto-tour views; works on phones</li>
-          </ul>
-          <dl class="meta"><dt>Built with</dt><dd>three.js · plan data from AutoCAD</dd><dt>Controls</dt><dd>H = HVAC · P = plumbing · 1–4 = views</dd><dt>Status</dt><dd>Concept · schematic routing</dd></dl>
-          <div class="chips"><span class="chip">3D visualisation</span><span class="chip">HVAC layout</span><span class="chip">Plumbing</span><span class="chip">Walkthrough</span></div>
-          <div class="actions">
-            <a class="btn primary" href="office-3d.html" target="_blank" rel="noopener">Open 3D model →</a>
-          </div>
-        </div>
-      </article>
+      
       <div class="soon">
         <div class="ph"><span class="st">Planned</span><h3>3D building model</h3><p>The closed-plan office as a full Revit model, with sheets and renders.</p></div>
         <div class="ph"><span class="st">Planned</span><h3>HVAC ductwork &amp; piping</h3><p>Supply and return ducts from the AHU, diffusers and duct sizing.</p></div>
