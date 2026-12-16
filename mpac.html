@@ -1,0 +1,20 @@
+<!doctype html><html lang="en-CA"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6925 Century Avenue | Eray Ozdemir</title><link rel="stylesheet" href="portfolio.css"><body><header><a href="index.html">Eray Ozdemir</a><nav><a href="index.html#work">Projects</a><a href="about.html">About</a><a href="Eray-Ozdemir-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a><a href="#contact">Contact</a></nav></header>
+<div class="sky"><div class="wrap"><small>01 / MPAC · Mississauga, Ontario</small><h1>6925 Century Avenue</h1><p>I used the existing first and fifth floors as references for three new office layouts. Each concept keeps the central service core in place.</p><div class="actions"><a class="btn" href="mpac-tower-3d.html" target="_blank" rel="noopener">Explore in 3D ↗</a><a href="#work">Compare floors ↓</a></div></div></div>
+<main class="wrap" id="work"><div class="pair"><a id="mp-view" href="MPAC_A-103.pdf" target="_blank" rel="noopener"><img class="drawing" id="mp-img" src="mp3.png" alt="A-103 Project studio floor plan"></a><div><small>FLOOR PLANS &nbsp; / &nbsp; SELECT A LEVEL</small>
+<button type="button" aria-pressed="false" data-level="1"><b>01</b> Lobby & Unit 1 <span>Existing</span></button>
+<button type="button" aria-pressed="false" data-level="2"><b>02</b> Client services <span>Concept</span></button>
+<button type="button" aria-pressed="true" data-level="3"><b>03</b> Project studio <span>Concept</span></button>
+<button type="button" aria-pressed="false" data-level="4"><b>04</b> Focused work <span>Concept</span></button>
+<button type="button" aria-pressed="false" data-level="5"><b>05</b> Open office <span>Existing</span></button>
+<a id="mp-pdf" class="btn" style="margin-top:12px" href="MPAC_A-103.pdf" target="_blank" rel="noopener">Open A-103 PDF ↗</a></div></div>
+<script>
+const levels=document.querySelectorAll('.pair button');
+levels.forEach(b=>b.onclick=()=>{
+const i=b.dataset.level;
+levels.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+const img=document.getElementById('mp-img'),pdf=document.getElementById('mp-pdf');
+img.src='mp'+i+'.png';img.alt=b.innerText+' floor plan';
+document.getElementById('mp-view').href=pdf.href='MPAC_A-10'+i+'.pdf';
+pdf.textContent='Open A-10'+i+' PDF ↗';
+});
+</script><div class="block"><h2>Three ways to use the same floor</h2><h3>02 · Client services</h3><p>Reception and interview rooms sit close to the core so visitors can meet an advisor without crossing the open work area.</p><h3>03 · Project studio</h3><p>Teams share CAD workstations along the perimeter and use smaller rooms near the core for quick reviews.</p><h3>04 · Focused work</h3><p>Enclosed offices line the exterior wall. A quieter shared workspace occupies the opposite side of the floor.</p><small>Independent concept study · Not for construction</small></div><a class="next" href="office.html">Next project · 200 m² office →</a></main><footer id="contact"><strong>Eray Ozdemir · North York, ON</strong><a href="mailto:erayozdemirtr@gmail.com">erayozdemirtr@gmail.com</a><a href="https://www.linkedin.com/in/ozdemir-eray/">LinkedIn ↗</a><a href="https://github.com/Hamfoter">GitHub ↗</a></footer></body></html>
