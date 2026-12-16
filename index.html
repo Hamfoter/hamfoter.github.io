@@ -135,7 +135,18 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 section,footer{background:#eaf7ffb8}
 .tag{background:#ecf8ff94}
 @media(max-width:760px){body:before{background-position:72% center}header.hero{background:#e4f6ff61}}
-</style>
+#mpac{scroll-margin-top:86px;padding:clamp(16px,3vw,34px);background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:48px}
+#mpac small{font:12px var(--mono);color:var(--cad);letter-spacing:1px}
+.mp-head{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+#mpac h3{font-size:clamp(24px,4vw,36px);margin:4px 0;letter-spacing:-1px}
+#mpac p{max-width:85ch;color:var(--muted);margin:14px 0 24px}
+.mp-grid{display:grid;grid-template-columns:1.9fr 1fr;gap:24px;align-items:center}
+#mp-img{display:block;width:100%;border-radius:6px;border:1px solid var(--line)}
+#mpac button{display:flex;align-items:center;gap:10px;padding:13px 10px;width:100%;cursor:pointer;color:var(--text);background:white;border:1px solid var(--line);border-radius:7px;margin:7px 0;font:600 14px var(--sans)}
+#mpac button span{margin-left:auto;font:11px var(--mono)}
+#mpac button:hover{background:var(--bg2)}#mpac button[aria-pressed=true]{background:#083859;color:white}
+#mp-pdf{margin-top:8px}
+@media(max-width:850px){.mp-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
 
@@ -152,10 +163,10 @@ section,footer{background:#eaf7ffb8}
   <div class="wrap">
     <div class="eyebrow"><span class="dot"></span>Mechanical CAD portfolio · 2026 · Toronto, ON</div>
     <h1>Eray Ozdemir</h1>
-    <p class="lead">I use AutoCAD to draw mechanical equipment and building systems. Explore the air path through a centrifugal fan and the outdoor air layout for a 200 m&sup2; office.</p>
+    <p class="lead">I use AutoCAD to draw mechanical equipment and building systems. Explore a five-storey office in Mississauga, a 200 m&sup2; HVAC layout and a centrifugal fan.</p>
     <div class="btns">
       <a class="btn primary" href="#work">View work →</a>
-      <a class="btn" href="closed-office-M-101.pdf" target="_blank" rel="noopener">Latest sheet · M-101 (PDF)</a>
+      <a class="btn" href="#mpac">MPAC floor plans</a>
       <a class="btn" href="office-3d.html" target="_blank" rel="noopener">Explore the office in 3D</a>
     </div>
     <div class="tags">
@@ -169,7 +180,27 @@ section,footer{background:#eaf7ffb8}
 
 <section id="work">
   <div class="wrap">
-    <div class="sh"><span class="n">01</span><h2>Selected work</h2></div>
+    <div class="sh"><span class="n">01</span><h2>Selected work</h2></div><article id="mpac">
+<div class="mp-head"><div><small>MPAC &nbsp; / &nbsp; MISSISSAUGA, ON</small><h3>6925 Century Avenue</h3></div><a class="btn primary" href="mpac-tower-3d.html" target="_blank" rel="noopener">Explore in 3D ↗</a></div>
+<p>I used the existing layouts on levels 1 and 5 as references for three office concepts. The central core stays in place as the work shifts from client meetings to team projects and quiet individual work.</p>
+<div class="mp-grid"><a id="mp-view" href="MPAC_A-103.pdf" target="_blank" rel="noopener"><img id="mp-img" src="mp3.png" alt="A-103 Project studio floor plan"></a><div><small>FLOOR PLANS &nbsp; / &nbsp; SELECT A LEVEL</small>
+<button type="button" aria-pressed="false" data-level="1"><b>01</b> Lobby & Unit 1 <span>Existing</span></button>
+<button type="button" aria-pressed="false" data-level="2"><b>02</b> Client services <span>Concept</span></button>
+<button type="button" aria-pressed="true" data-level="3"><b>03</b> Project studio <span>Concept</span></button>
+<button type="button" aria-pressed="false" data-level="4"><b>04</b> Focused work <span>Concept</span></button>
+<button type="button" aria-pressed="false" data-level="5"><b>05</b> Open office <span>Existing</span></button>
+<a id="mp-pdf" class="btn" href="MPAC_A-103.pdf" target="_blank" rel="noopener">Open A-103 PDF ↗</a></div></div></article>
+<script>
+const levels=document.querySelectorAll('#mpac button');
+levels.forEach(b=>b.onclick=()=>{
+const i=b.dataset.level;
+levels.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+const img=document.getElementById('mp-img'),pdf=document.getElementById('mp-pdf');
+img.src='mp'+i+'.png';img.alt=b.innerText+' floor plan';
+document.getElementById('mp-view').href=pdf.href='MPAC_A-10'+i+'.pdf';
+pdf.textContent='Open A-10'+i+' PDF ↗';
+});
+</script>
 
     <!-- 2D -->
     <div class="group">
@@ -346,7 +377,7 @@ section,footer{background:#eaf7ffb8}
   if (CONFIG.email)    cards.push(['Email', CONFIG.email, 'mailto:' + CONFIG.email]);
   if (CONFIG.linkedin) cards.push(['LinkedIn', CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/, ''), CONFIG.linkedin]);
   if (CONFIG.github)   cards.push(['GitHub', CONFIG.github.replace(/^https?:\/\//, ''), CONFIG.github]);
-  cards.push(['Latest sheet', 'M-101 · Closed-plan office (PDF)', 'closed-office-M-101.pdf']);
+  cards.push(['Office sheet', 'M-101 · Closed-plan office (PDF)', 'closed-office-M-101.pdf']);
   const box = document.getElementById('contact-cards');
   cards.forEach(([l, v, h]) => {
     const a = document.createElement('a');
