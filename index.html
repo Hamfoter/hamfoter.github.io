@@ -146,30 +146,50 @@ section,footer{background:#eaf7ffb8}
 #mpac button span{margin-left:auto;font:11px var(--mono)}
 #mpac button:hover{background:var(--bg2)}#mpac button[aria-pressed=true]{background:#083859;color:white}
 #mp-pdf{margin-top:8px}
-@media(max-width:850px){.mp-grid{grid-template-columns:1fr}}.about a{color:var(--cad)} .facts dd{min-width:0;overflow-wrap:anywhere}</style>
+@media(max-width:850px){.mp-grid{grid-template-columns:1fr}}.about a{color:var(--cad)} .facts dd{min-width:0;overflow-wrap:anywhere}header.hero{padding:clamp(48px,6vw,84px) 0;scroll-margin-top:60px}.hero .lead{max-width:665px;margin-bottom:14px;line-height:1.5}.intro{max-width:645px;font-size:17px;color:var(--muted);margin:0 0 26px}.profile{margin-top:22px}.profile summary{cursor:pointer;font-size:15px;font-weight:600;width:fit-content}.profile .two{margin-top:16px;background:#f5fbffed;padding:24px;border-radius:12px}.hero .tags{margin-top:26px}@media(max-width:540px){.links a:nth-child(2){display:block}.profile .two{padding:14px}.facts dl{grid-template-columns:1fr}.hero .eyebrow{font-size:11px}}
+</style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top">eray<b>.</b>ozdemir</a>
+    <a class="brand" href="#about">eray<b>.</b>ozdemir</a>
     <div class="links">
-      <a href="#work">work</a><a href="#skills">skills</a><a href="#roadmap">roadmap</a><a href="#about">about</a><a href="#contact">contact</a>
+      <a href="#about">about</a><a href="#work">work</a><a href="#skills">skills</a><a href="#roadmap">roadmap</a><a href="#contact">contact</a>
     </div>
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero" id="about" aria-label="About Eray Ozdemir">
   <div class="wrap">
-    <div class="eyebrow"><span class="dot"></span>Mechanical CAD portfolio · 2026 · North York, ON</div>
+    <div class="eyebrow"><span class="dot"></span>Mechanical CAD &amp; Building Systems · North York, ON</div>
     <h1>Eray Ozdemir</h1>
-    <p class="lead">I’m a Building Systems Engineering Technician student at Seneca Polytechnic. I use AutoCAD to draw mechanical equipment and building systems. Explore a five-storey office in Mississauga, a 200 m&sup2; HVAC layout and a centrifugal fan.</p>
+    <p class="lead">I’m a Building Systems Engineering Technician student at Seneca Polytechnic. What interests me most is how air moves from a fan through a building to each room.</p>
+    <p class="intro">I use AutoCAD and interactive 3D models to study a centrifugal fan, map air distribution in a 200 m² office and compare floor layouts in a five-storey building in Mississauga.</p>
     <div class="btns">
-      <a class="btn primary" href="#work">View work →</a>
-      <a class="btn" href="#mpac">MPAC floor plans</a>
+      <a class="btn primary" href="#work">View projects →</a>
+
       <a class="btn" href="Eray-Ozdemir-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
-      <a class="btn" href="office-3d.html" target="_blank" rel="noopener">Explore the office in 3D</a>
+      <a class="btn" href="#contact">Contact me</a>
     </div>
+    <details class="profile"><summary>Education &amp; experience</summary><div class="two">
+      <div class="about">
+        <p>My coursework at Seneca covers HVAC, plumbing, electrical systems and sustainable design.</p>
+        <p>While studying mechanical engineering at Beykent University in Istanbul, I led a four-student team designing a <a href="pump.html">solar-powered water pump</a> for irrigation.</p>
+        <p>During my internship at ERK PLAST Makine Sanayi A.Ş., I worked with engineers on industrial machinery design, SolidWorks models and ANSYS analysis.</p>
+      </div>
+      <div class="facts">
+        <dl>
+          <dt>Based in</dt><dd>North York, ON</dd>
+          <dt>Education</dt><dd>Seneca Polytechnic · Sep 2026 – Present<br>Beykent University · Sep 2019 – Jun 2022</dd>
+          <dt>Internship</dt><dd>ERK PLAST · Jun 2020 – Sep 2021</dd>
+          <dt>Focus</dt><dd>Mechanical drafting &amp; HVAC</dd>
+          <dt>Software</dt><dd>AutoCAD, SolidWorks, ANSYS, MATLAB, Python, Microsoft Office</dd>
+          <dt>Languages</dt><dd>English, Turkish</dd>
+        </dl>
+      </div>
+    </div>
+</details>
     <div class="tags">
       <span class="tag"><i style="background:var(--cad)"></i>AutoCAD</span>
       <span class="tag"><i style="background:var(--sw)"></i>SolidWorks</span>
@@ -330,32 +350,11 @@ pdf.textContent='Open A-10'+i+' PDF ↗';
   </div>
 </section>
 
-<section id="about">
-  <div class="wrap">
-    <div class="sh"><span class="n">04</span><h2>About</h2></div>
-    <div class="two">
-      <div class="about">
-        <p>I study building systems at Seneca Polytechnic in Toronto, where my coursework covers HVAC, plumbing, electrical systems and sustainable design.</p>
-        <p>While studying mechanical engineering at Beykent University in Istanbul, I led a four-student team designing a <a href="pump.html">solar-powered water pump</a> for irrigation.</p>
-        <p>During my internship at ERK PLAST Makine Sanayi A.Ş., I worked with engineers on industrial machinery design, SolidWorks models and ANSYS analysis.</p>
-      </div>
-      <div class="facts">
-        <dl>
-          <dt>Based in</dt><dd>North York, ON</dd>
-          <dt>Education</dt><dd>Seneca Polytechnic · Sep 2026 – Present<br>Beykent University · Sep 2019 – Jun 2022</dd>
-          <dt>Internship</dt><dd>ERK PLAST · Jun 2020 – Sep 2021</dd>
-          <dt>Focus</dt><dd>Mechanical drafting &amp; HVAC</dd>
-          <dt>Software</dt><dd>AutoCAD, SolidWorks, ANSYS, MATLAB, Python, Microsoft Office</dd>
-          <dt>Languages</dt><dd>English, Turkish</dd>
-        </dl>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <section id="contact" style="border-bottom:0">
   <div class="wrap">
-    <div class="sh"><span class="n">05</span><h2>Contact</h2></div>
+    <div class="sh"><span class="n">04</span><h2>Contact</h2></div>
     <p style="color:var(--muted);margin:-16px 0 30px">I’d be glad to talk about any of these projects.</p>
     <div class="contact" id="contact-cards"></div>
   </div>
