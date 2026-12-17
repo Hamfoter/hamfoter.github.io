@@ -156,7 +156,16 @@ section,footer{background:#eaf7ffb8}
 #office .img img{width:100%}
 @media(max-width:880px){#office .body{padding:0 18px 20px}}
 </style>
-<style>button[data-level] b{font:600 12px var(--mono,monospace);white-space:nowrap}#mpac button[data-level],.pair button[data-level]{display:grid;grid-template-columns:50px 1fr auto;text-align:left;gap:9px;line-height:1.35}#mpac button[data-level] span,.pair button[data-level] span{font-size:11px}@media(max-width:440px){#mpac button[data-level],.pair button[data-level]{font-size:13px;gap:5px;padding:12px 7px;grid-template-columns:42px 1fr auto}button[data-level] b{font-size:11px}}</style></head>
+<style>button[data-level] b{font:600 12px var(--mono,monospace);white-space:nowrap}#mpac button[data-level],.pair button[data-level]{display:grid;grid-template-columns:50px 1fr auto;text-align:left;gap:9px;line-height:1.35}#mpac button[data-level] span,.pair button[data-level] span{font-size:11px}@media(max-width:440px){#mpac button[data-level],.pair button[data-level]{font-size:13px;gap:5px;padding:12px 7px;grid-template-columns:42px 1fr auto}button[data-level] b{font-size:11px}}</style><style>/* mobile nav: show every link */
+@media(max-width:720px){
+ nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;row-gap:6px}
+ .links{width:100%;justify-content:space-between;gap:10px;overflow-x:auto;scrollbar-width:none}
+ .links::-webkit-scrollbar{display:none}
+ .links a,.links a:nth-child(n){display:block!important;padding:6px 0;font-size:13px;white-space:nowrap}
+ html{scroll-padding-top:86px}
+ section,header.hero,[id]{scroll-margin-top:86px}
+}
+</style></head>
 <body>
 
 <nav>
