@@ -272,6 +272,64 @@ pdf.textContent='Open A-10'+i+' PDF ↗';
             <a class="btn primary" href="office-3d.html" target="_blank" rel="noopener">Open 3D model →</a>
           </div>
         </div>
+      </div><div class="feature">
+        <div class="img" data-full="office-m102-plan.jpg" data-cap="M-102 · HVAC supply duct layout · equal friction 1.0 Pa/m">
+          <img src="office-m102-plan.jpg" alt="HVAC supply duct layout for the 200 m² office with round ducts, 13 supply diffusers, return grilles, exhaust fans and AHU-1" loading="lazy">
+        </div>
+        <div class="body">
+          <h4>HVAC supply duct layout · M-102</h4>
+          <p>Supply ductwork from AHU-1 to 13 ceiling diffusers. Each diffuser's airflow comes from that room's cooling load, and every duct section is sized by equal friction.</p>
+          <ul>
+            <li>705 L/s supply: main Ø400 → Ø350 → Ø300 along the corridors, Ø150–Ø200 branches</li>
+            <li>Round galvanized duct at 1.0 Pa/m, max 6 m/s in mains and 4.5 m/s in branches</li>
+            <li>Diffuser and equipment schedules, plenum return to the AHU, washroom and kitchen exhaust fans</li>
+            <li>DXF file opens in AutoCAD with layers M-DUCT-SUP, M-DIFF, M-GRILLE and M-EQPT</li>
+          </ul>
+          <dl class="meta"><dt>Method</dt><dd>Equal friction · Darcy–Colebrook</dd><dt>Sheet</dt><dd>M-102 · A3 · 1:100</dd><dt>Status</dt><dd>Study example · redrawing in AutoCAD</dd></dl>
+          <div class="chips"><span class="chip">Duct sizing</span><span class="chip">Air distribution</span><span class="chip">Schedules</span><span class="chip">AutoCAD layers</span></div>
+          <div class="actions">
+            <a class="btn" href="office-M-102.pdf" target="_blank" rel="noopener">Open M-102 PDF ↗</a>
+            <a class="btn" href="office-M-102.dxf" download>DXF for AutoCAD</a>
+          </div>
+        </div>
+      </div><div class="feature">
+        <div class="img" data-full="office-loads-chart.png" data-cap="Room design loads · heating and cooling">
+          <img src="office-loads-chart.png" alt="Bar chart of heating and cooling design loads for each room of the office" loading="lazy">
+        </div>
+        <div class="body">
+          <h4>Heating &amp; cooling loads · Excel</h4>
+          <p>Room-by-room loads for Toronto design conditions (OBC SB-1: −18 °C winter, 31 °C / 23 °C summer). Every result is a live formula, so changing a U-value or set point updates the whole workbook.</p>
+          <ul>
+            <li>Heating 10.4 kW (52 W/m²): walls, glass, roof, slab edge, infiltration and ventilation after the ERV</li>
+            <li>Cooling coil 12.7 kW (3.6 tons): solar by orientation, people, lighting, equipment and latent loads</li>
+            <li>Outdoor air 112 L/s per ASHRAE 62.1 (Rp·Pz + Ra·Az)</li>
+            <li>Supply airflow per room feeds the duct design on M-102</li>
+          </ul>
+          <dl class="meta"><dt>Tool</dt><dd>Excel · 5 sheets, 538 formulas</dd><dt>Method</dt><dd>Steady-state heating · simplified peak cooling</dd><dt>Status</dt><dd>Study example · checking each input</dd></dl>
+          <div class="chips"><span class="chip">Load calculation</span><span class="chip">Psychrometrics</span><span class="chip">ASHRAE 62.1</span><span class="chip">Energy recovery</span></div>
+          <div class="actions">
+            <a class="btn" href="Office_200m2_Loads.xlsx" download>Download workbook (.xlsx)</a>
+          </div>
+        </div>
+      </div><div class="feature">
+        <div class="img" data-full="office-m103-controls.jpg" data-cap="M-103 · AHU-1 control schematic and sequence of operations">
+          <img src="office-m103-controls.jpg" alt="Control schematic of AHU-1 with ERV, filter, heating and cooling coils, supply fan, sensors, points list and sequence of operations" loading="lazy">
+        </div>
+        <div class="body">
+          <h4>AHU controls &amp; sequence of operations · M-103</h4>
+          <p>How the building automation system runs AHU-1: sensors, dampers, valves and the logic that ties them together.</p>
+          <ul>
+            <li>ERV wheel, MERV 13 filter, hot-water heating coil, two-stage DX cooling and a VFD supply fan</li>
+            <li>Points list (AI / AO / BI / BO) for a BACnet DDC controller</li>
+            <li>Demand-controlled ventilation by return CO₂, economizer and supply-air reset</li>
+            <li>Freezestat and smoke-detector safeties, night set-back and filter alarms</li>
+          </ul>
+          <dl class="meta"><dt>Scope</dt><dd>Building automation · controls</dd><dt>Sheet</dt><dd>M-103 · A3</dd><dt>Status</dt><dd>Study example</dd></dl>
+          <div class="chips"><span class="chip">BAS / DDC</span><span class="chip">Points list</span><span class="chip">Sequence of operations</span><span class="chip">Energy recovery</span></div>
+          <div class="actions">
+            <a class="btn" href="office-M-103.pdf" target="_blank" rel="noopener">Open M-103 PDF ↗</a>
+          </div>
+        </div>
       </div></article>
     <div class="group">
       <div class="gh"><span class="sw" style="background:var(--cad)"></span><b>2D Technical Drawing</b> · AutoCAD</div>
@@ -312,8 +370,7 @@ pdf.textContent='Open A-10'+i+' PDF ↗';
       
       <div class="soon">
         <div class="ph"><span class="st">Planned</span><h3>3D building model</h3><p>The closed-plan office as a full Revit model, with sheets and renders.</p></div>
-        <div class="ph"><span class="st">Planned</span><h3>HVAC ductwork &amp; piping</h3><p>Supply and return ducts from the AHU, diffusers and duct sizing.</p></div>
-        <div class="ph"><span class="st">Planned</span><h3>Heating &amp; cooling loads</h3><p>Room-by-room load calculation in Excel, linked to the outdoor-air table.</p></div>
+        <div class="ph"><span class="st">Planned</span><h3>Revit MEP model</h3><p>Ducts, pipes and equipment from M-102 and M-103 modelled in Revit MEP.</p></div>
       </div>
     </div>
 
@@ -346,15 +403,16 @@ pdf.textContent='Open A-10'+i+' PDF ↗';
     <div class="sh"><span class="n">03</span><h2>Project roadmap</h2></div>
     <p style="color:var(--muted);max-width:640px;margin:-16px 0 36px">One office building, carried from a 2D plan to a full HVAC design and analysis.</p>
     <ol class="road">
-      <li class="done"><span class="k">01</span> <span class="t">AutoCAD · 200 m² office floor plan</span><span class="s">done</span></li>
-      <li class="now"><span class="k">02</span> <span class="t">SolidWorks · Air handling unit (AHU)</span><span class="s">next</span></li>
-      <li><span class="k">03</span> <span class="t">SolidWorks · Centrifugal pump</span><span class="s">planned</span></li>
-      <li><span class="k">04</span> <span class="t">Revit · 3D model of the building</span><span class="s">planned</span></li>
-      <li><span class="k">05</span> <span class="t">Revit MEP · HVAC and piping</span><span class="s">planned</span></li>
-      <li><span class="k">06</span> <span class="t">Excel · Heating and cooling loads</span><span class="s">planned</span></li>
-      <li><span class="k">07</span> <span class="t">ANSYS · Airflow analysis</span><span class="s">planned</span></li>
-      <li><span class="k">08</span> <span class="t">Portfolio · Renders and drawings</span><span class="s">planned</span></li>
+      <li class="done"><span class="k">01</span> <span class="t">AutoCAD · 200 m² office floor plan (M-101)</span><span class="s">done</span></li>
+      <li class="done"><span class="k">02</span> <span class="t">AutoCAD · HVAC supply duct layout (M-102)</span><span class="s">study</span></li>
+      <li class="done"><span class="k">03</span> <span class="t">Excel · Heating and cooling loads</span><span class="s">study</span></li>
+      <li class="done"><span class="k">04</span> <span class="t">Controls · AHU-1 sequence of operations (M-103)</span><span class="s">study</span></li>
+      <li class="now"><span class="k">05</span> <span class="t">SolidWorks · Air handling unit (AHU)</span><span class="s">next</span></li>
+      <li class=""><span class="k">06</span> <span class="t">Revit · 3D model of the building</span><span class="s">planned</span></li>
+      <li class=""><span class="k">07</span> <span class="t">Revit MEP · HVAC and piping</span><span class="s">planned</span></li>
+      <li class=""><span class="k">08</span> <span class="t">ANSYS · Airflow analysis</span><span class="s">planned</span></li>
     </ol>
+    <p class="mono" style="color:var(--dim);font-size:12px;margin-top:6px">study = a worked example I am now redrawing and checking myself.</p>
   </div>
 </section>
 
