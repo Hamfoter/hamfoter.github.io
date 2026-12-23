@@ -165,6 +165,7 @@ section,footer{background:#eaf7ffb8}
  html{scroll-padding-top:86px}
  section,header.hero,[id]{scroll-margin-top:86px}
 }
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin:-12px 0 36px}.cats a{display:flex;align-items:center;gap:8px;font:13px var(--mono);text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:40px}.cats a:hover{background:var(--bg2)}.cats i{width:9px;height:9px;border-radius:50%}.group{scroll-margin-top:86px}.gh{flex-wrap:wrap;row-gap:4px}.gh span:not(.sw)::before{content:"· ";}#architecture .feature{margin-top:0}
 </style></head>
 <body>
 
@@ -216,7 +217,11 @@ section,footer{background:#eaf7ffb8}
 
 <section id="work">
   <div class="wrap">
-    <div class="sh"><span class="n">01</span><h2>Selected work</h2></div><article id="mpac">
+    <div class="sh"><span class="n">01</span><h2>Selected work</h2></div>
+    <div class="cats" role="navigation" aria-label="Project categories"><a href="#architecture"><i style="background:var(--cad)"></i>Architectural design</a><a href="#building-systems"><i style="background:var(--bim)"></i>Building systems</a><a href="#mechanical"><i style="background:var(--sw)"></i>Mechanical drawing</a><a href="#in-progress"><i style="background:var(--fea)"></i>In progress</a></div>
+    <div class="group" id="architecture">
+      <div class="gh"><span class="sw" style="background:var(--cad)"></span><b>Architectural Design</b><span>AutoCAD · floor plans &amp; 3D</span></div>
+<article id="mpac">
 <div class="mp-head"><div><small>MPAC &nbsp; / &nbsp; MISSISSAUGA, ON</small><h3>6925 Century Avenue</h3></div><a class="btn primary" href="mpac-tower-3d.html" target="_blank" rel="noopener">Explore in 3D ↗</a></div>
 <p>Exploring flexible workplace design through three office floor concepts, balancing functionality, collaboration and spatial efficiency within an existing five-storey building.</p>
 <div class="mp-grid"><a id="mp-view" href="MPAC_A-101.pdf" target="_blank" rel="noopener"><img id="mp-img" src="mp1.png" alt="A-101 Lobby and Unit 1 floor plan"></a><div><small>2D FLOOR PLANS &nbsp; / &nbsp; A-101 – A-105</small>
@@ -237,7 +242,32 @@ document.getElementById('mp-view').href=pdf.href='MPAC_A-10'+i+'.pdf';
 pdf.textContent='Open A-10'+i+' PDF ↗';
 });
 </script>
+      <article class="feature">
+        <a class="img" href="house-plan-3d/" target="_blank" rel="noopener" style="cursor:pointer" aria-label="Open the interactive 3D house model">
+          <img src="house-plan-3d/img/house-3d-web.jpg?v=2" style="width:100%;height:100%;object-fit:cover;background:#e9e3d8" alt="Cutaway 3D model of two versions of a 7.2 by 10 m house: an open plan and a plan divided into kitchen, dining and living rooms" loading="lazy">
+        </a>
+        <div class="body">
+          <h3>House plan · open vs divided</h3>
+          <p>A 7.2 × 10 m house drawn in AutoCAD in two layouts, then extruded into a 3D model to compare an open plan with separate kitchen, dining and living rooms.</p>
+          <ul>
+            <li>2D plans with walls, doors, windows, stairs, WC and furniture on separate layers</li>
+            <li>3D solids from the same plan data: 2.8 m walls, lintels, sills, glazing and stepped stairs</li>
+            <li>Whole drawing generated with AutoLISP (<code>HOUSEPLAN</code> / <code>HOUSE3D</code>)</li>
+            <li>Interactive cutaway model in the browser; works on phones</li>
+          </ul>
+          <dl class="meta"><dt>Tool</dt><dd>AutoCAD 2027 · AutoLISP · three.js</dd><dt>Size</dt><dd>7.2 × 10 m · units mm</dd><dt>Status</dt><dd>Concept · dimensions read from a reference image</dd></dl>
+          <div class="chips"><span class="chip">Floor plans</span><span class="chip">3D solids</span><span class="chip">AutoLISP</span><span class="chip">3D visualisation</span></div>
+          <div class="actions">
+            <a class="btn primary" href="house-plan-3d/" target="_blank" rel="noopener">Open 3D model →</a>
+            <a class="btn" href="#" data-open="house-plan-3d/img/house_plan_2D.png?v=2" data-cap="Plan A (open) and Plan B (divided) · AutoCAD">2D plans</a>
+            <a class="btn" href="#" data-open="house-plan-3d/img/house_render.png?v=2" data-cap="AutoCAD render · SE isometric">AutoCAD render</a>
+          </div>
+        </div>
+      </article>
+    </div>
 
+    <div class="group" id="building-systems">
+      <div class="gh"><span class="sw" style="background:var(--bim)"></span><b>Building Systems Design</b><span>HVAC · plumbing · controls</span></div>
     <article id="office"><div class="office-title"><div><small>BUILDING SYSTEMS DESIGN</small><h3>200 m² Closed-Plan Office</h3></div><a class="btn primary" href="office-3d.html" target="_blank" rel="noopener">Explore in 3D ↗</a></div><p style="padding:0 clamp(16px,3vw,34px);margin:0 0 24px;color:var(--muted)">An integrated building systems project exploring architectural planning, HVAC design, plumbing and intelligent building controls.</p><div class="feature">
         <div class="img" data-full="closed-office-plan.jpg" data-cap="Closed-plan office · floor plan with M-02 outdoor-air concept">
           <img src="closed-office-plan.jpg" alt="Floor plan of a 200 m² closed-plan office with HVAC symbols and outdoor air table" loading="lazy">
@@ -338,8 +368,10 @@ pdf.textContent='Open A-10'+i+' PDF ↗';
           </div>
         </div>
       </div></article>
-    <div class="group">
-      <div class="gh"><span class="sw" style="background:var(--cad)"></span><b>2D Technical Drawing</b> · AutoCAD</div>
+    </div>
+
+    <div class="group" id="mechanical">
+      <div class="gh"><span class="sw" style="background:var(--sw)"></span><b>Mechanical Drawing</b><span>AutoCAD</span></div>
 
       
 
@@ -360,32 +392,10 @@ pdf.textContent='Open A-10'+i+' PDF ↗';
         </div>
       </article>
 
-      <article class="feature">
-        <a class="img" href="house-plan-3d/" target="_blank" rel="noopener" style="cursor:pointer" aria-label="Open the interactive 3D house model">
-          <img src="house-plan-3d/img/house-3d-web.jpg?v=2" style="width:100%;height:100%;object-fit:cover;background:#e9e3d8" alt="Cutaway 3D model of two versions of a 7.2 by 10 m house: an open plan and a plan divided into kitchen, dining and living rooms" loading="lazy">
-        </a>
-        <div class="body">
-          <h3>House plan · open vs divided</h3>
-          <p>A 7.2 × 10 m house drawn in AutoCAD in two layouts, then extruded into a 3D model to compare an open plan with separate kitchen, dining and living rooms.</p>
-          <ul>
-            <li>2D plans with walls, doors, windows, stairs, WC and furniture on separate layers</li>
-            <li>3D solids from the same plan data: 2.8 m walls, lintels, sills, glazing and stepped stairs</li>
-            <li>Whole drawing generated with AutoLISP (<code>HOUSEPLAN</code> / <code>HOUSE3D</code>)</li>
-            <li>Interactive cutaway model in the browser; works on phones</li>
-          </ul>
-          <dl class="meta"><dt>Tool</dt><dd>AutoCAD 2027 · AutoLISP · three.js</dd><dt>Size</dt><dd>7.2 × 10 m · units mm</dd><dt>Status</dt><dd>Concept · dimensions read from a reference image</dd></dl>
-          <div class="chips"><span class="chip">Floor plans</span><span class="chip">3D solids</span><span class="chip">AutoLISP</span><span class="chip">3D visualisation</span></div>
-          <div class="actions">
-            <a class="btn primary" href="house-plan-3d/" target="_blank" rel="noopener">Open 3D model →</a>
-            <a class="btn" href="#" data-open="house-plan-3d/img/house_plan_2D.png?v=2" data-cap="Plan A (open) and Plan B (divided) · AutoCAD">2D plans</a>
-            <a class="btn" href="#" data-open="house-plan-3d/img/house_render.png?v=2" data-cap="AutoCAD render · SE isometric">AutoCAD render</a>
-          </div>
-        </div>
-      </article>
     </div>
 
     <!-- 3D -->
-    <div class="group">
+    <div class="group" id="in-progress">
       <div class="gh"><span class="sw" style="background:var(--sw)"></span><b>3D Mechanical Design</b> · SolidWorks</div>
       <div class="soon">
         <div class="ph"><span class="st">In progress</span><h3>Air handling unit (AHU)</h3><p>Integrating essential HVAC components into a complete mechanical assembly.</p></div>
