@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ev planı 3D</title>
+<title>House plan 3D</title>
 <meta name="claude:search" content="Interactive 3D dollhouse-style model of a two-variant house floor plan with kitchen island, dining table, living room, stairs and WC. Drag to rotate, pinch to zoom, switch between the open plan and the divided plan, and lower the walls to see inside. Cutaway isometric architectural model with white walls, oak floors and soft shadows.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -32,22 +32,22 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 canvas{display:block}
 </style>
 <div id="bar">
-  <h1>Ev planı 3D<small>7,2 × 10 m · görselden yorumlanmış ölçüler</small></h1>
+  <h1>House plan 3D<small>7.2 × 10 m · dimensions read from a reference image</small></h1>
   <div id="tools">
     <div class="grp" role="group" aria-label="Plan">
-      <button id="vA" aria-pressed="false">A · Açık</button>
-      <button id="vB" aria-pressed="true">B · Bölümlü</button>
-      <button id="vAB" aria-pressed="false">İkisi</button>
+      <button id="vA" aria-pressed="false">A · Open</button>
+      <button id="vB" aria-pressed="true">B · Divided</button>
+      <button id="vAB" aria-pressed="false">Both</button>
     </div>
-    <div class="grp" role="group" aria-label="Duvar">
-      <button id="hFull" aria-pressed="true">Tam duvar</button>
-      <button id="hCut" aria-pressed="false">Kesit</button>
+    <div class="grp" role="group" aria-label="Walls">
+      <button id="hFull" aria-pressed="true">Full walls</button>
+      <button id="hCut" aria-pressed="false">Cutaway</button>
     </div>
-    <div class="grp"><button id="reset">Görünümü sıfırla</button></div>
+    <div class="grp"><button id="reset">Reset view</button></div>
   </div>
 </div>
-<div id="hint">Döndür: sürükle · Yakınlaş: iki parmak / tekerlek · Kaydır: sağ tık / iki parmak</div>
-<div id="load">3D model yükleniyor…</div>
+<div id="hint">Rotate: drag · Zoom: pinch / scroll · Pan: right-drag / two fingers</div>
+<div id="load">Loading 3D model…</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>

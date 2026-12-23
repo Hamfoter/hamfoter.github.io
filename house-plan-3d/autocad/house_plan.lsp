@@ -1,5 +1,5 @@
 ;;; House plan from reference image: Plan A (open) + Plan B (divided). Units: mm.
-;;; EVPLAN = 2D plans, EV3D = 3D model of both plans.
+;;; HOUSEPLAN = 2D plans, HOUSE3D = 3D model of both plans.
 (vl-load-com)
 (setq *m* "2D" *ox* 0.0 *oy* 0.0)
 
@@ -208,7 +208,7 @@
            "_C" "41" "3D-RUG" "_C" "23" "3D-POT" "_C" "94" "3D-PLANT" "_C" "255" "3D-FIXT"
            "_C" "42" "3D-STAIR" "_C" "251" "3D-STEP" ""))
 
-(defun c:EVPLAN ( / oldos)
+(defun c:HOUSEPLAN ( / oldos)
   (setq oldos (getvar "OSMODE"))
   (setvar "CMDECHO" 0) (setvar "OSMODE" 0)
   (hp:layers)
@@ -216,15 +216,15 @@
              (2 . "HPLAN") (70 . 0) (40 . 0.0) (41 . 1.0) (50 . 0.0) (71 . 0)
              (42 . 300.0) (3 . "arial.ttf") (4 . "")))
   (setq *m* "2D" *oy* 0.0)
-  (setq *ox* 0.0) (hp:house nil) (hp:t2 "PLAN A - A\\U+00C7IK PLAN" 3600 -1300 350)
-  (setq *ox* 9500.0) (hp:house T) (hp:t2 "PLAN B - B\\U+00D6L\\U+00DCML\\U+00DC" 3600 -1300 350)
+  (setq *ox* 0.0) (hp:house nil) (hp:t2 "PLAN A - OPEN PLAN" 3600 -1300 350)
+  (setq *ox* 9500.0) (hp:house T) (hp:t2 "PLAN B - DIVIDED" 3600 -1300 350)
   (setvar "CLAYER" "0")
   (command "_.ZOOM" "_W" '(-1000.0 -2200.0) '(17700.0 10800.0))
   (setvar "OSMODE" (if (= oldos 0) 4135 oldos))
-  (princ "\n2D plan cizildi. 3D icin EV3D yazin.")
+  (princ "\n2D plans drawn. Type HOUSE3D for the 3D model.")
   (princ))
 
-(defun c:EV3D ( / oldos)
+(defun c:HOUSE3D ( / oldos)
   (setq oldos (getvar "OSMODE"))
   (setvar "CMDECHO" 0) (setvar "OSMODE" 0)
   (hp:layers)
@@ -237,8 +237,8 @@
   (command "_.ZOOM" "_E")
   (command "_.VSCURRENT" "_C")
   (setvar "OSMODE" (if (= oldos 0) 4135 oldos))
-  (princ "\n3D model olusturuldu.")
+  (princ "\n3D model created.")
   (princ))
 
-(princ "\nYuklendi: EVPLAN (2D), EV3D (3D).")
+(princ "\nLoaded: HOUSEPLAN (2D), HOUSE3D (3D).")
 (princ)
