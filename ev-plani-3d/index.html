@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ev planı 3D</title>
+<meta name="claude:search" content="Interactive 3D dollhouse-style model of a two-variant house floor plan with kitchen island, dining table, living room, stairs and WC. Drag to rotate, pinch to zoom, switch between the open plan and the divided plan, and lower the walls to see inside. Cutaway isometric architectural model with white walls, oak floors and soft shadows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ece6dc,#1c1a17);--ink:light-dark(#1f1c18,#f1ece4);--panel:light-dark(rgba(255,255,255,.86),rgba(30,28,25,.86));--line:light-dark(#d8d0c3,#3a362f);--acc:#c8743a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#bar{position:fixed;inset:12px 12px auto 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;z-index:2;pointer-events:none}
+#bar>*{pointer-events:auto}
+h1{margin:0;font:600 22px/1.05 Outfit,sans-serif;background:var(--panel);padding:10px 14px;border-radius:12px;backdrop-filter:blur(8px)}
+h1 small{display:block;font:400 13px/1.3 Inter,sans-serif;opacity:.7;margin-top:3px}
+.grp{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:12px;backdrop-filter:blur(8px)}
+button{font:500 14px Inter,sans-serif;color:var(--ink);background:transparent;border:0;border-radius:9px;min-height:40px;padding:0 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:#fff}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#tools{display:flex;flex-wrap:wrap;gap:8px}
+#hint{position:fixed;left:12px;bottom:12px;background:var(--panel);padding:8px 12px;border-radius:10px;font-size:13px;z-index:2}
+#load{position:fixed;inset:0;display:grid;place-items:center;font:500 15px Inter,sans-serif;opacity:.7}
+canvas{display:block}
+</style>
+<div id="bar">
+  <h1>Ev planı 3D<small>7,2 × 10 m · görselden yorumlanmış ölçüler</small></h1>
+  <div id="tools">
+    <div class="grp" role="group" aria-label="Plan">
+      <button id="vA" aria-pressed="false">A · Açık</button>
+      <button id="vB" aria-pressed="true">B · Bölümlü</button>
+      <button id="vAB" aria-pressed="false">İkisi</button>
+    </div>
+    <div class="grp" role="group" aria-label="Duvar">
+      <button id="hFull" aria-pressed="true">Tam duvar</button>
+      <button id="hCut" aria-pressed="false">Kesit</button>
+    </div>
+    <div class="grp"><button id="reset">Görünümü sıfırla</button></div>
+  </div>
+</div>
+<div id="hint">Döndür: sürükle · Yakınlaş: iki parmak / tekerlek · Kaydır: sağ tık / iki parmak</div>
+<div id="load">3D model yükleniyor…</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const S = 0.001;
+const st = { view: 'B', H: 2800 };
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+document.body.appendChild(renderer.domElement);
+document.getElementById('load').remove();
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xe9e3d8);
+scene.fog = new THREE.Fog(0xe9e3d8, 40, 90);
+const cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 200);
+const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.47; ctl.minDistance = 4; ctl.maxDistance = 60;
+
+scene.add(new THREE.HemisphereLight(0xfffaf0, 0x8a7d68, 0.9));
+const sun = new THREE.DirectionalLight(0xfff1dc, 1.6);
+sun.position.set(-8, 16, 10); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 50 });
+sun.shadow.bias = -0.0004; sun.shadow.radius = 4;
+scene.add(sun); scene.add(sun.target);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: 0.18 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.4; ground.receiveShadow = true; scene.add(ground);
+
+const mat = (c, o = {}) => { const m = new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.85 }, o)); m.color.convertSRGBToLinear(); return m; };
+const M = {
+  wall: mat(0xf7f4ee), cap: mat(0x3b3732), base: mat(0xd9d2c6),
+  oak: mat(0xc9a274, { roughness: 0.7 }), tile: mat(0xdedad3, { roughness: 0.5 }), wct: mat(0xcfd8da, { roughness: 0.5 }),
+  kit: mat(0xf2f0ea, { roughness: 0.6 }), top: mat(0x8c857b, { roughness: 0.4 }), fridge: mat(0xb7bcc1, { roughness: 0.35, metalness: 0.3 }),
+  dark: mat(0x26262a, { roughness: 0.3 }), wood: mat(0x9c6b45, { roughness: 0.6 }), chair: mat(0xe7d9c4),
+  chairB: mat(0xd9a089), sofa: mat(0xe4dfd6), cush: mat(0x9cb3c9), pil: mat(0xc9784f), rug: mat(0xd8d2c6), rugB: mat(0xe6d6c3),
+  glass: mat(0xa8d8ea, { transparent: true, opacity: 0.35, roughness: 0.05 }), frame: mat(0x55514b),
+  plant: mat(0x6f9a58), pot: mat(0xb86a3f), stair: mat(0xc79a68, { roughness: 0.65 }), step: mat(0xb9b3a9), fix: mat(0xffffff, { roughness: 0.3 }),
+  tv: mat(0x111111, { roughness: 0.2 })
+};
+
+let g;
+const box = (x1, y1, x2, y2, z1, z2, m) => {
+  const w = Math.abs(x2 - x1), d = Math.abs(y2 - y1), h = Math.abs(z2 - z1);
+  if (h <= 0 || w <= 0 || d <= 0) return;
+  const o = new THREE.Mesh(new THREE.BoxGeometry(w * S, h * S, d * S), M[m]);
+  o.position.set((x1 + x2) / 2 * S, (z1 + z2) / 2 * S, -(y1 + y2) / 2 * S);
+  o.castShadow = m !== 'glass'; o.receiveShadow = true; g.add(o);
+};
+const cyl = (cx, cy, r, z1, z2, m, r2) => {
+  const o = new THREE.Mesh(new THREE.CylinderGeometry((r2 ?? r) * S, r * S, (z2 - z1) * S, 28), M[m]);
+  o.position.set(cx * S, (z1 + z2) / 2 * S, -cy * S); o.castShadow = o.receiveShadow = true; g.add(o);
+};
+const sph = (cx, cy, cz, r, m) => {
+  const o = new THREE.Mesh(new THREE.IcosahedronGeometry(r * S, 1), M[m]);
+  o.position.set(cx * S, cz * S, -cy * S); o.castShadow = true; g.add(o);
+};
+
+function house(B, ox) {
+  const H = st.H, X = x => x + ox;
+  const b = (x1, y1, x2, y2, z1, z2, m) => box(X(x1), y1, X(x2), y2, z1, z2, m);
+  const c = (cx, cy, r, z1, z2, m, r2) => cyl(X(cx), cy, r, z1, z2, m, r2);
+  const s = (cx, cy, cz, r, m) => sph(X(cx), cy, cz, r, m);
+  const wall = (x1, y1, x2, y2) => { b(x1, y1, x2, y2, 0, H, 'wall'); b(x1, y1, x2, y2, H, H + 25, 'cap'); b(x1, y1, x2, y2, 0, 80, 'base'); };
+  const win = (x1, y1, x2, y2) => {
+    const hor = x2 - x1 > y2 - y1, top = Math.min(2100, H);
+    b(x1, y1, x2, y2, 0, Math.min(900, H), 'wall');
+    if (H > 2100) { b(x1, y1, x2, y2, 2100, H, 'wall'); b(x1, y1, x2, y2, H, H + 25, 'cap'); }
+    if (H > 900) {
+      if (hor) { b(x1, y1 + 110, x2, y1 + 140, 900, top, 'glass'); b(x1, y1 + 90, x2, y1 + 160, 900, 940, 'frame');
+        for (let x = x1; x <= x2; x += (x2 - x1) / Math.max(1, Math.round((x2 - x1) / 1100))) b(x - 20, y1 + 100, x + 20, y1 + 150, 900, top, 'frame'); }
+      else { b(x1 + 110, y1, x1 + 140, y2, 900, top, 'glass'); b(x1 + 90, y1, x1 + 160, y2, 900, 940, 'frame');
+        b(x1 + 100, y1 - 20 + 20, x1 + 150, y1 + 20, 900, top, 'frame'); b(x1 + 100, y2 - 20, x1 + 150, y2, 900, top, 'frame'); }
+    } else b(x1, y1, x2, y2, H, H + 25, 'cap');
+  };
+  const door = (x1, y1, x2, y2) => { if (H > 2100) { b(x1, y1, x2, y2, 2100, H, 'wall'); b(x1, y1, x2, y2, H, H + 25, 'cap'); } };
+  const chair = (x1, y1, x2, y2, sd, m = 'chair') => {
+    b(x1, y1, x2, y2, 400, 460, m);
+    [[x1 + 30, y1 + 30], [x2 - 30, y1 + 30], [x1 + 30, y2 - 30], [x2 - 30, y2 - 30]].forEach(([x, y]) => b(x - 18, y - 18, x + 18, y + 18, 0, 400, 'wood'));
+    if (sd === 'N') b(x1, y2 - 60, x2, y2, 460, 880, m);
+    if (sd === 'S') b(x1, y1, x2, y1 + 60, 460, 880, m);
+    if (sd === 'E') b(x2 - 60, y1, x2, y2, 460, 880, m);
+    if (sd === 'W') b(x1, y1, x1 + 60, y2, 460, 880, m);
+  };
+  const table = (x1, y1, x2, y2) => {
+    b(x1, y1, x2, y2, 710, 760, 'wood');
+    [[x1 + 120, y1 + 120], [x2 - 120, y1 + 120], [x1 + 120, y2 - 120], [x2 - 120, y2 - 120]].forEach(([x, y]) => b(x - 35, y - 35, x + 35, y + 35, 0, 710, 'wood'));
+  };
+  const plant = (x, y, big) => { c(x, y, big ? 170 : 90, 0, big ? 420 : 160, 'pot', big ? 200 : 110); s(x, y, big ? 800 : 280, big ? 330 : 130, 'plant'); if (big) { s(x + 120, y + 80, 600, 220, 'plant'); s(x - 110, y - 60, 650, 230, 'plant'); } };
+  const sofaSeg = (x1, y1, x2, y2, back) => {
+    b(x1, y1, x2, y2, 100, 420, 'sofa'); b(x1, y1, x2, y2, 0, 100, 'wood');
+    if (back === 'N') b(x1, y2 - 200, x2, y2, 420, 820, 'sofa');
+    if (back === 'S') b(x1, y1, x2, y1 + 200, 420, 820, 'sofa');
+    if (back === 'W') b(x1, y1, x1 + 200, y2, 420, 820, 'sofa');
+    if (back === 'E') b(x2 - 200, y1, x2, y2, 420, 820, 'sofa');
+  };
+
+  // floors
+  b(0, 0, 7200, 10000, -150, 0, 'base');
+  b(250, 250, 6950, 9750, 0, 8, 'oak');
+  if (B) b(1400, 6600, 6950, 9750, 8, 12, 'tile');
+  b(250, 250, 1300, 1950, 8, 12, 'wct');
+
+  // exterior walls
+  wall(0, 9750, 1800, 10000); win(1800, 9750, 5700, 10000); wall(5700, 9750, 7200, 10000);
+  wall(0, 250, 250, 9750);
+  if (B) { wall(6950, 250, 7200, 4700); win(6950, 4700, 7200, 5700); wall(6950, 5700, 7200, 7700); }
+  else wall(6950, 250, 7200, 7700);
+  win(6950, 7700, 7200, 8700); wall(6950, 8700, 7200, 9750);
+  const [e1, e2] = B ? [1450, 2150] : [1950, 2750], cx = (e1 + e2) / 2;
+  wall(0, 0, 450, 250); win(450, 0, 1100, 250); wall(1100, 0, e1, 250); door(e1, 0, e2, 250);
+  wall(e2, 0, 3450, 250); win(3450, 0, 6650, 250); wall(6650, 0, 7200, 250);
+  b(cx - 650, -350, cx + 650, 0, -400, -150, 'step'); b(cx - 750, -700, cx + 750, -350, -400, -300, 'step');
+
+  // WC
+  wall(250, 1950, 1400, 2050); wall(1300, 250, 1400, 700); wall(1300, 1450, 1400, 1950); door(1300, 700, 1400, 1450);
+  b(480, 250, 820, 420, 380, 800, 'fix'); c(650, 600, 190, 0, 400, 'fix', 210); b(470, 420, 830, 760, 400, 430, 'fix');
+  b(250, 1500, 700, 1900, 0, 850, 'kit'); b(250, 1500, 700, 1900, 850, 880, 'top'); c(480, 1700, 130, 880, 960, 'fix');
+
+  // stairs
+  for (let i = 0; i < 13; i++) { b(250, 2800 + 250 * i, 1300, 2800 + 250 * (i + 1), 200 * i, 200 * (i + 1), 'stair'); b(250, 2800 + 250 * i, 1300, 2800 + 250 * (i + 1), 0, 200 * i, 'wall'); }
+  b(1300, 2800, 1360, 4000, 0, Math.min(1000, H), 'wall');
+  for (let i = 0; i <= 12; i += 3) b(1280, 2800 + 250 * i, 1300, 2820 + 250 * i, 200 * (i + 1), 200 * (i + 1) + 900, 'wood');
+  b(1280, 2800, 1300, 6050, 0, 0, 'wood');
+
+  // partitions
+  if (B) {
+    wall(1300, 7400, 1400, 9750); wall(1300, 6500, 6950, 6600); door(1300, 6600, 1400, 7400);
+    wall(2150, 250, 2250, 2000); wall(2150, 2800, 2250, 4700); wall(2150, 5500, 2250, 6500);
+    door(2150, 2000, 2250, 2800); door(2150, 4700, 2250, 5500); wall(2250, 3750, 6950, 3850);
+  } else wall(1300, 7000, 1400, 9750);
+
+  // kitchen
+  b(2050, 9150, 6950, 9750, 100, 880, 'kit'); b(2050, 9100, 6950, 9750, 880, 920, 'top'); b(2100, 9200, 6950, 9750, 0, 100, 'dark');
+  b(6350, 7000, 6950, 9100, 100, 880, 'kit'); b(6300, 7000, 6950, 9100, 880, 920, 'top'); b(6400, 7000, 6950, 9100, 0, 100, 'dark');
+  if (H > 1600) b(2050, 9400, 6950, 9750, 1500, Math.min(2200, H), 'kit');
+  b(1400, 9050, 2050, 9750, 0, 1950, 'fridge');
+  b(3550, 9300, 4250, 9650, 920, 935, 'dark');
+  b(6450, 7900, 6850, 8600, 900, 925, 'fridge'); c(6880, 8250, 20, 920, 1200, 'fridge');
+  if (B) { b(2950, 7400, 5250, 8100, 0, 880, 'kit'); b(2900, 7350, 5300, 8150, 880, 920, 'top'); [3500, 4100, 4700].forEach(x => { c(x, 7150, 190, 600, 650, 'wood'); c(x, 7150, 25, 0, 600, 'dark'); }); }
+  else { b(2800, 7100, 5300, 8100, 0, 880, 'kit'); b(2750, 7050, 5350, 8150, 880, 920, 'top'); b(4100, 7700, 4450, 7950, 905, 925, 'fridge');
+    [3350, 4050, 4750].forEach(x => { c(x, 6800, 190, 600, 650, 'wood'); c(x, 6800, 25, 0, 600, 'dark'); }); }
+
+  // dining
+  if (B) {
+    b(3100, 4100, 6400, 6200, 12, 22, 'rugB'); table(3650, 4750, 5650, 5550);
+    [4100, 4650, 5200].forEach(x => { chair(x - 225, 5650, x + 225, 6050, 'N', 'chairB'); chair(x - 225, 4250, x + 225, 4650, 'S', 'chairB'); });
+    chair(3150, 4925, 3550, 5375, 'W', 'chairB'); chair(5750, 4925, 6150, 5375, 'E', 'chairB'); plant(4650, 5150, false);
+  } else {
+    table(3050, 4700, 5150, 5650);
+    [3500, 4100, 4700].forEach(x => { chair(x - 225, 5750, x + 225, 6150, 'N'); chair(x - 225, 4200, x + 225, 4600, 'S'); });
+    chair(2550, 4950, 2950, 5400, 'W'); chair(5250, 4950, 5650, 5400, 'E'); plant(4100, 5175, false);
+  }
+
+  // living
+  if (B) {
+    b(3000, 600, 6300, 3300, 12, 22, 'rugB');
+    sofaSeg(3300, 2750, 5700, 3500, 'N'); b(3300, 2750, 3500, 3300, 420, 600, 'sofa'); b(5500, 2750, 5700, 3300, 420, 600, 'sofa');
+    b(3550, 3080, 3900, 3280, 420, 720, 'pil'); b(5100, 3080, 5450, 3280, 420, 720, 'pil');
+    b(4000, 1700, 5000, 2300, 300, 400, 'wood'); b(4050, 1750, 4950, 2250, 0, 300, 'dark'); plant(4500, 2000, false);
+    [[3200, 700], [5100, 700]].forEach(([x, y]) => { b(x, y, x + 700, y + 700, 100, 420, 'sofa'); b(x, y, x + 700, y + 180, 420, 800, 'sofa'); b(x, y, x + 120, y + 700, 420, 620, 'sofa'); b(x + 580, y, x + 700, y + 700, 420, 620, 'sofa'); });
+    b(6500, 1000, 6950, 2800, 0, 500, 'wood'); b(6800, 1300, 6850, 2500, 650, 1350, 'tv');
+    plant(6500, 3350, true);
+  } else {
+    b(2900, 800, 5700, 3350, 12, 22, 'rug');
+    sofaSeg(2600, 2850, 4950, 3600, 'N'); sofaSeg(2600, 1150, 3350, 2850, 'W');
+    b(2850, 1500, 3150, 1800, 420, 700, 'cush'); b(2900, 3100, 3250, 3380, 420, 720, 'cush');
+    b(3950, 1650, 5050, 2300, 300, 400, 'wood'); b(4000, 1700, 5000, 2250, 0, 300, 'dark'); plant(4500, 1975, false);
+    b(5300, 950, 6100, 1750, 100, 420, 'sofa'); b(5920, 950, 6100, 1750, 420, 800, 'sofa');
+    b(6500, 1250, 6950, 3000, 0, 500, 'wood'); b(6800, 1550, 6850, 2700, 650, 1350, 'tv');
+    plant(6500, 3550, true);
+  }
+}
+
+function build() {
+  if (g) { scene.remove(g); g.traverse(o => o.geometry && o.geometry.dispose()); }
+  g = new THREE.Group(); scene.add(g);
+  if (st.view === 'A') house(false, 0);
+  if (st.view === 'B') house(true, 0);
+  if (st.view === 'AB') { house(false, 0); house(true, 9500); }
+  const w = st.view === 'AB' ? 16.7 : 7.2;
+  g.position.set(-w / 2, 0, 5);
+  ['vA', 'vB', 'vAB'].forEach(id => document.getElementById(id).setAttribute('aria-pressed', id === 'v' + st.view));
+  document.getElementById('hFull').setAttribute('aria-pressed', st.H === 2800);
+  document.getElementById('hCut').setAttribute('aria-pressed', st.H !== 2800);
+}
+function home() {
+  const far = st.view === 'AB' ? 1.55 : 1;
+  const k = innerWidth < innerHeight ? 1.45 : 1;
+  cam.position.set(6.5 * far * k, 17 * far * k, 10.5 * far * k);
+  ctl.target.set(0, 0, 0); ctl.update();
+}
+
+document.getElementById('vA').onclick = () => { st.view = 'A'; build(); home(); };
+document.getElementById('vB').onclick = () => { st.view = 'B'; build(); home(); };
+document.getElementById('vAB').onclick = () => { st.view = 'AB'; build(); home(); };
+document.getElementById('hFull').onclick = () => { st.H = 2800; build(); };
+document.getElementById('hCut').onclick = () => { st.H = 1200; build(); };
+document.getElementById('reset').onclick = home;
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+build(); home();
+(function loop() { requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam); })();
+}
+</script>
+</body>
+</html>
