@@ -151,7 +151,14 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:8px 0;wid
 </article></section>
 
 <section class="cat" id="mechanical">
-<header><h2>Mechanical design</h2><p>Rotating equipment: moving air and moving water.</p></header>
+<header><h2>Mechanical design</h2><p>Equipment that moves or cleans air and water.</p></header>
+<article class="wide" id="filter-box">
+<button type="button" class="shot" data-full="filter-box-3d.jpg"><img src="img/filter-box.jpg" width="1200" height="800" loading="lazy" alt="3D model of a rectangular duct filter box with bolt-hole flanges at both ends and a four-pocket bag filter inside"></button>
+<div><h3>Duct filter box</h3><p>SolidWorks model and drawing of a filter box for a 500 × 250 mm duct, based on the published dimensions of the Systemair FFK 50-25.</p>
+<div class="row"><button type="button" class="btn go" style="font:inherit;font-weight:600;cursor:pointer" data-full="filter-box-drawing.png">See the drawing</button><a class="btn" href="filter-box-drawing.pdf" target="_blank" rel="noopener">Drawing (PDF)</a></div>
+<details><summary>Details</summary><ul><li>540 × 290 × 532 mm overall, with four Ø10 mm holes in each flange</li><li>Access cover on the underside for changing the filter</li><li>A3 sheet with front, right, bottom and isometric views</li></ul></details>
+<p class="note">Study model, not for manufacture. Sheet thickness and cover size are assumed, and the latch, hinges, pressure ports and filter are representative.</p></div>
+</article>
 <div class="grid">
 <article class="item"><button type="button" class="shot" data-full="air-fan.jpg"><img src="img/fan.jpg" width="1200" height="848" loading="lazy" alt="Dimensioned drawing of a centrifugal fan with a 24-blade impeller"></button>
 <h3>Centrifugal fan</h3><p>AutoCAD drawing of a 24-blade fan in its duct, with inlet and outlet filters. Drawn on A4 at 1:8.</p></article>
@@ -169,7 +176,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:8px 0;wid
 <section class="cat" id="in-progress">
 <header id="roadmap"><h2>Coming next</h2><p>The next steps for the same office: equipment, a coordinated model, then airflow.</p></header>
 <ul>
-<li><b>Air handling unit, SolidWorks</b><span>Fan, filters and coils fitted into one assembly</span><span class="now">In progress</span></li>
+<li><b>Air handling unit, SolidWorks</b><span><a href="#filter-box">Duct filter box</a> modelled. Fan, coils and the full assembly come next</span><span class="now">In progress</span></li>
 <li><b>Building model, Revit</b><span>The office plan as a 3D model with sections and sheets</span><span>Planned</span></li>
 <li><b>Ducts and pipes, Revit MEP</b><span>Clash checks and space for equipment access</span><span>Planned</span></li>
 <li><b>Centrifugal pump, SolidWorks</b><span>Components, exploded view and manufacturing drawings</span><span>Planned</span></li>
@@ -218,6 +225,7 @@ dialog img{max-width:96vw;max-height:calc(94vh - 54px)}dialog button{display:blo
 const $$=s=>[...document.querySelectorAll(s)], cats=$$('.cat'), tabs=$$('.filter button');
 const show=c=>{tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===c));cats.forEach(s=>s.hidden=c!=='all'&&s.id!==c)};
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.cat));
+document.querySelector('a[href="#filter-box"]').onclick=()=>show('all');
 
 const floors=$$('.floors button'), img=document.getElementById('mp-img'), pdf=document.getElementById('mp-pdf'), view=document.getElementById('mp-view');
 const base=pdf.getAttribute('href').replace(/3\.pdf$/,'');
