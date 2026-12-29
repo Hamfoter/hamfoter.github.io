@@ -3,505 +3,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eray Ozdemir — Engineering Portfolio</title>
-<meta name="description" content="Mechanical CAD portfolio of Eray Ozdemir: 2D technical drawing, 3D mechanical design, building design and HVAC.">
-<meta property="og:title" content="Eray Ozdemir — Engineering Portfolio">
-<meta property="og:description" content="From drawing to model, from model to analysis.">
-<meta property="og:image" content="closed-office-plan.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Eray Ozdemir, building systems portfolio</title>
+<meta name="description" content="HVAC, building automation and CAD projects by Eray Ozdemir, Building Systems Engineering Technician student at Seneca Polytechnic in Toronto.">
+<meta property="og:title" content="Eray Ozdemir, building systems portfolio">
+<meta property="og:description" content="HVAC, controls, floor plans and mechanical drawings, with 3D models you can walk through.">
+<meta property="og:image" content="https://eray-ozdemir.com/img/office-3d.jpg">
+<meta property="og:url" content="https://eray-ozdemir.com/">
+<link rel="canonical" href="https://eray-ozdemir.com/">
 <style>
-  :root{
-    --bg:#0d1014; --bg2:#12161c; --card:#161b22; --line:#232a33;
-    --text:#e8eaed; --muted:#9aa4b0; --dim:#6b7580;
-    --cad:#5b9bd5; --sw:#e07a4f; --bim:#4fa37a; --fea:#d9a441;
-    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
-    --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  img{max-width:100%;display:block}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  .mono{font-family:var(--mono)}
-
-  /* nav */
-  nav{position:sticky;top:0;z-index:20;background:rgba(13,16,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .brand{font-family:var(--mono);font-size:14px;text-decoration:none;letter-spacing:.02em}
-  .brand b{color:var(--cad);font-weight:500}
-  .links{display:flex;gap:26px}
-  .links a{font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none}
-  .links a:hover{color:var(--text)}
-  @media(max-width:720px){.links{gap:14px}.links a:nth-child(n+4){display:none}}
-
-  /* hero */
-  header.hero{padding:110px 0 90px;border-bottom:1px solid var(--line)}
-  .eyebrow{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.04em}
-  .eyebrow .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bim);margin-right:8px;box-shadow:0 0 0 4px rgba(79,163,122,.15)}
-  h1{font-size:clamp(44px,8vw,88px);line-height:1.02;margin:22px 0 18px;letter-spacing:-.03em;font-weight:700}
-  .lead{font-size:clamp(18px,2.2vw,22px);color:var(--muted);max-width:640px;margin:0 0 34px}
-  .btns{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{font-family:var(--mono);font-size:13px;padding:12px 18px;border-radius:8px;text-decoration:none;border:1px solid var(--line);background:var(--card)}
-  .btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
-  .btn:hover{border-color:var(--muted)}
-  .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
-  .tag{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
-  .tag i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
-
-  section{padding:96px 0;border-bottom:1px solid var(--line)}
-  .sh{display:flex;align-items:baseline;gap:16px;margin-bottom:40px}
-  .sh .n{font-family:var(--mono);font-size:13px;color:var(--dim)}
-  h2{font-size:clamp(28px,4vw,40px);margin:0;letter-spacing:-.02em}
-  h3{font-size:22px;margin:0 0 8px;letter-spacing:-.01em}
-
-  /* skills */
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
-  .skill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-  .skill .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;color:var(--muted)}
-  .skill h3{font-size:18px;margin:10px 0 4px}
-  .skill p{margin:0 0 16px;color:var(--muted);font-size:14px}
-  .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
-  .bar span{display:block;height:100%;border-radius:6px}
-
-  /* work */
-  .group{margin-top:64px}
-  .group:first-of-type{margin-top:0}
-  .gh{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-family:var(--mono);font-size:13px;color:var(--muted)}
-  .gh .sw{width:28px;height:3px;border-radius:3px}
-  .gh b{color:var(--text);font-weight:500}
-  .feature{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px}
-  .feature .img{background:#fff;cursor:zoom-in;display:flex;align-items:center}
-  .feature .body{padding:28px 28px 28px 0}
-  .feature p{color:var(--muted);margin:0 0 16px}
-  .feature ul{margin:0 0 18px;padding-left:18px;color:var(--muted);font-size:15px}
-  .feature li{margin:4px 0}
-  .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-family:var(--mono);font-size:12px;color:var(--dim);margin:0 0 20px}
-  .meta dd{margin:0;color:var(--text)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-  .chip{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
-  .actions{display:flex;gap:10px;flex-wrap:wrap}
-  @media(max-width:880px){.feature{grid-template-columns:1fr}.feature .body{padding:0 24px 24px}}
-
-  .soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-  .ph{border:1px dashed #2f3844;border-radius:12px;padding:22px;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,255,255,.015) 10px 20px)}
-  .ph .st{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
-  .ph h3{font-size:17px;margin:10px 0 6px}
-  .ph p{margin:0;color:var(--muted);font-size:14px}
-
-  /* roadmap */
-  .road{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
-  .road li{position:relative;padding:0 0 26px 28px}
-  .road li::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--dim)}
-  .road li.done::before{background:var(--bim);border-color:var(--bim)}
-  .road li.now::before{border-color:var(--fea)}
-  .road .k{font-family:var(--mono);font-size:12px;color:var(--dim)}
-  .road .t{font-weight:600}
-  .road .s{font-family:var(--mono);font-size:11px;margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-  .road li.done .s{color:var(--bim);border-color:rgba(79,163,122,.4)}
-  .road li.now .s{color:var(--fea);border-color:rgba(217,164,65,.4)}
-
-  /* about / contact */
-  .two{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
-  @media(max-width:820px){.two{grid-template-columns:1fr}}
-  .about p{color:var(--muted);font-size:17px;margin:0 0 16px}
-  .facts{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-  .facts dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:14px}
-  .facts dt{font-family:var(--mono);font-size:12px;color:var(--dim);padding-top:2px}
-  .facts dd{margin:0}
-  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-  .contact>a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none}
-  .contact>a:hover{border-color:var(--muted)}
-  .contact .l{font-family:var(--mono);font-size:12px;color:var(--dim)}
-  .contact .v{font-size:16px;margin-top:4px;word-break:break-all}
-  footer{padding:40px 0 60px;color:var(--dim);font-family:var(--mono);font-size:12px}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-  /* lightbox */
-  .lb{position:fixed;inset:0;background:rgba(5,7,10,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
-  .lb.open{display:flex}
-  .lb img{max-height:92vh;max-width:96vw;background:#fff;border-radius:6px}
-  .lb .cap{position:fixed;bottom:18px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
- .img:focus-visible{outline:3px solid #38bdf8} @media(max-width:540px){.links a:nth-child(n+2){display:none}.feature .body{padding:16px}.meta{overflow-wrap:anywhere}h1{font-size:clamp(36px,10vw,52px)}} :root{--bg:#bde7ff;--bg2:#e3f5ff;--card:#f8fcff;--line:#76afcf;--text:#072744;--muted:#163e59;--dim:#204a63;--cad:#005c96;--sw:#963615;--bim:#075b45;--fea:#714400}
-body{background:linear-gradient(175deg,#72c7fa 0%,#a7dfff 45%,#dcf4ff 100%) fixed;background-size:100% 100vh}
-nav{background:rgba(220,244,255,.9)}
-.btn.primary,.btn.primary:hover{background:#083859;color:white}
-.ph{background:#ffffff50;border-color:#528caf}
-.lb .cap{color:white}
-body{background:#bde7ff;isolation:isolate}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#e4f6ffab,#e4f6ff77 45%,transparent 78%),url(sky.png) center/cover no-repeat}
-section,footer{background:#eaf7ffb8}
-.tag{background:#ecf8ff94}
-@media(max-width:760px){body:before{background-position:72% center}header.hero{background:#e4f6ff61}}
-#mpac{scroll-margin-top:86px;padding:clamp(16px,3vw,34px);background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:48px}
-#mpac small{font:12px var(--mono);color:var(--cad);letter-spacing:1px}
-.mp-head{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
-#mpac h3{font-size:clamp(24px,4vw,36px);margin:4px 0;letter-spacing:-1px}
-#mpac p{max-width:85ch;color:var(--muted);margin:14px 0 24px}
-.mp-grid{display:grid;grid-template-columns:1.9fr 1fr;gap:24px;align-items:center}
-#mp-img{display:block;width:100%;border-radius:6px;border:1px solid var(--line)}
-#mpac button{display:flex;align-items:center;gap:10px;padding:13px 10px;width:100%;cursor:pointer;color:var(--text);background:white;border:1px solid var(--line);border-radius:7px;margin:7px 0;font:600 14px var(--sans)}
-#mpac button span{margin-left:auto;font:11px var(--mono)}
-#mpac button:hover{background:var(--bg2)}#mpac button[aria-pressed=true]{background:#083859;color:white}
-#mp-pdf{margin-top:8px}
-@media(max-width:850px){.mp-grid{grid-template-columns:1fr}}.about a{color:var(--cad)} .facts dd{min-width:0;overflow-wrap:anywhere}header.hero{padding:clamp(48px,6vw,84px) 0;scroll-margin-top:60px}.hero .lead{max-width:665px;margin-bottom:14px;line-height:1.5}.intro{max-width:645px;font-size:17px;color:var(--muted);margin:0 0 26px}.profile{margin-top:22px}.profile summary{cursor:pointer;font-size:15px;font-weight:600;width:fit-content}.profile .two{margin-top:16px;background:#f5fbffed;padding:24px;border-radius:12px}.hero .tags{margin-top:26px}@media(max-width:540px){.links a:nth-child(2){display:block}.profile .two{padding:14px}.facts dl{grid-template-columns:1fr}.hero .eyebrow{font-size:11px}}
-#office{scroll-margin-top:78px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
-.office-title{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:clamp(16px,3vw,34px)}
-.office-title small{font:12px var(--mono);color:var(--cad);letter-spacing:1px}
-.office-title h3{font-size:clamp(24px,3vw,36px);margin:4px 0;letter-spacing:-1px}
-#office .feature{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
-#office h4{font-size:21px;line-height:1.3;margin:0 0 12px}
-#office .img img{width:100%}
-@media(max-width:880px){#office .body{padding:0 18px 20px}}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
+/* Colours follow HVAC drawing practice: blue supply air, orange exhaust */
+:root{--ink:#0a2740;--soft:#41586b;--line:#c9d6e0;--supply:#1450b8;--exhaust:#c8430f;--sky:#d6ecfb;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,46px);font-weight:700}h3{font-size:26px;font-weight:600}
+p{margin:0;max-width:66ch}img{display:block;max-width:100%;height:auto}a{color:var(--supply)}
+.wrap{max-width:1200px;margin:auto;padding-inline:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border:2px solid var(--ink);border-radius:4px;color:var(--ink);background:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--sky)}.btn.go{background:var(--ink);color:#fff}.btn.go:hover{background:var(--supply);border-color:var(--supply)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px}.links a{padding:8px 0;font-weight:600}
+:focus-visible{outline:3px solid var(--exhaust);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-<style>button[data-level] b{font:600 12px var(--mono,monospace);white-space:nowrap}#mpac button[data-level],.pair button[data-level]{display:grid;grid-template-columns:50px 1fr auto;text-align:left;gap:9px;line-height:1.35}#mpac button[data-level] span,.pair button[data-level] span{font-size:11px}@media(max-width:440px){#mpac button[data-level],.pair button[data-level]{font-size:13px;gap:5px;padding:12px 7px;grid-template-columns:42px 1fr auto}button[data-level] b{font-size:11px}}</style><style>/* mobile nav: show every link */
-@media(max-width:720px){
- nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;row-gap:6px}
- .links{width:100%;justify-content:space-between;gap:10px;overflow-x:auto;scrollbar-width:none}
- .links::-webkit-scrollbar{display:none}
- .links a,.links a:nth-child(n){display:block!important;padding:6px 0;font-size:13px;white-space:nowrap}
- html{scroll-padding-top:86px}
- section,header.hero,[id]{scroll-margin-top:86px}
-}
-.cats{display:flex;flex-wrap:wrap;gap:10px;margin:-12px 0 36px}.cats a{display:flex;align-items:center;gap:8px;font:13px var(--mono);text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:40px}.cats a:hover{background:var(--bg2)}.cats i{width:9px;height:9px;border-radius:50%}.group{scroll-margin-top:86px}.gh{flex-wrap:wrap;row-gap:4px}.gh span:not(.sw)::before{content:"· ";}#architecture .feature{margin-top:0}
-</style></head>
+</head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#about">eray<b>.</b>ozdemir</a>
-    <div class="links">
-      <a href="#about">about</a><a href="#work">work</a><a href="#skills">skills</a><a href="#roadmap">roadmap</a><a href="#contact">contact</a>
-    </div>
-  </div>
-</nav>
+<style>
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:4px 24px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{color:var(--supply)}
+nav .me{font:700 22px "Barlow Semi Condensed",Barlow,sans-serif}nav div div{display:flex;gap:26px}
+@media(max-width:560px){nav .me{display:none}nav div div{width:100%;justify-content:space-between;gap:8px}}
+</style>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="#about">Eray Ozdemir</a><div><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
 
-<header class="hero" id="about" aria-label="About Eray Ozdemir">
-  <div class="wrap">
-    <div class="eyebrow"><span class="dot"></span>Mechanical CAD &amp; Building Systems · North York, ON</div>
-    <h1>Eray Ozdemir</h1>
-    <p class="lead">I’m a Building Systems Engineering Technician student at Seneca Polytechnic, driven by a passion for engineering, technology and sustainable design.</p>
-    <p class="intro">My goal is to shape the future of building systems by combining mechanical design, intelligent automation and energy-efficient solutions to create smarter, more sustainable buildings.</p>
-    <div class="btns">
-      <a class="btn primary" href="#work">View projects →</a>
+<style>
+.hero{background:linear-gradient(90deg,#d6ecfbd9,#d6ecfb80 50%,transparent 75%),url(img/sky.jpg) center/cover var(--sky)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:48px;align-items:center;padding-block:64px}
+.hero h1{font-size:clamp(50px,7vw,88px);font-weight:700;letter-spacing:-.015em}
+.hero p{font-size:20px;line-height:1.45;margin:18px 0 0}
+.hero .row{margin-top:28px}
+.hero figure{margin:0;background:#fff;padding:10px;border-radius:4px}
+.hero figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:10px 4px 2px;font-size:16px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:44px}.hero{background-position:0 0,25% center}}
+</style>
+<header class="hero" id="about"><div class="wrap">
+<div>
+<h1>Eray Ozdemir</h1>
+<p>Building Systems Engineering Technician student at Seneca Polytechnic, with a mechanical engineering background. I design HVAC layouts, size ducts and draw the plans.</p>
+<p>Looking to join an HVAC, building automation or MEP team in the Toronto area.</p>
+<div class="row"><a class="btn go" href="#work">See projects</a><a class="btn" href="Eray-Ozdemir-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a><a class="btn" href="#contact">Contact</a></div>
+</div>
+<figure><a href="office-3d.html" target="_blank" rel="noopener"><img src="img/office-3d.jpg" width="1200" height="840" alt="Cutaway 3D model of a 200 square metre office showing blue supply ducts, ceiling diffusers and pipes above the rooms"></a><figcaption><span>200 m² office with its ducts and pipes</span><a href="office-3d.html" target="_blank" rel="noopener"><b>Walk through it in 3D</b></a></figcaption></figure>
+</div></header>
 
-      <a class="btn" href="Eray-Ozdemir-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
-      <a class="btn" href="#contact">Contact me</a>
-    </div>
-    <details class="profile"><summary>Education &amp; experience</summary><div class="two">
-      <div class="about">
-        <p>My coursework at Seneca covers HVAC, plumbing, electrical systems and sustainable design.</p>
-        <p>While studying mechanical engineering at Beykent University in Istanbul, I led a four-student team designing a <a href="pump.html">solar-powered water pump</a> for irrigation.</p>
-      </div>
-      <div class="facts">
-        <dl>
-          <dt>Based in</dt><dd>North York, ON</dd>
-          <dt>Education</dt><dd>Seneca Polytechnic · Sep 2026 – Expected Aug 2028<br>Beykent University · Sep 2019 – Jun 2022</dd>
-          <dt>Focus</dt><dd>Mechanical drafting &amp; HVAC</dd>
-          <dt>Software</dt><dd>AutoCAD, SolidWorks, ANSYS, MATLAB, Python, Microsoft Office</dd>
-          <dt>Languages</dt><dd>English, Turkish</dd>
-        </dl>
-      </div>
-    </div>
-</details>
-    <div class="tags">
-      <span class="tag"><i style="background:var(--cad)"></i>AutoCAD</span>
-      <span class="tag"><i style="background:var(--sw)"></i>SolidWorks</span>
-      <span class="tag"><i style="background:var(--bim)"></i>Revit · Revit MEP</span>
-      <span class="tag"><i style="background:var(--fea)"></i>ANSYS · Excel</span>
-    </div>
-  </div>
-</header>
+<style>
+#work{padding-block:72px 24px}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.filter button{font:600 17px Barlow,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:4px;min-height:46px;padding:8px 16px;cursor:pointer}
+.filter button:hover{border-color:var(--ink)}.filter button[aria-pressed=true]{background:var(--supply);border-color:var(--supply);color:#fff}
+.cat{padding-block:44px 52px}.cat[hidden]{display:none}
+.cat>header{border-top:4px solid var(--ink);padding-top:16px;margin-bottom:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 40px}
+.cat>header h2{font-size:clamp(28px,3vw,36px)}.cat>header p{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 40px}
+.item h3{margin:18px 0 8px}.item .links{margin-top:8px}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.shot img{width:100%;aspect-ratio:3/2;object-fit:contain}.shot:hover{border-color:var(--supply)}
+a.shot{cursor:pointer}
+.nums{display:flex;flex-wrap:wrap;gap:10px 30px;margin:14px 0 0}.nums div{display:flex;flex-direction:column-reverse}
+.nums dt{font-size:15px;color:var(--soft)}.nums dd{margin:0;font:700 26px/1.1 "Barlow Semi Condensed",Barlow,sans-serif}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:8px 0;width:fit-content}details ul{margin:4px 0 8px;padding-left:20px}details li{margin:5px 0}
+.wide{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start;margin-bottom:56px}.wide h3{margin:0 0 12px;font-size:32px}.wide .shot img{aspect-ratio:auto}.plan{background:#f2efe9}.wide .plan img{width:auto;max-height:600px;margin:auto}
+.wide .row{margin-top:20px}
+.note{color:var(--soft);font-size:16px;margin-top:12px}
+@media(max-width:820px){.cat>header,.grid,.wide{grid-template-columns:minmax(0,1fr)}.wide{gap:20px}}
+.floors{display:grid;margin-top:18px;border-top:1px solid var(--line)}
+.floors button{display:grid;grid-template-columns:58px 1fr auto;gap:8px;text-align:left;font:400 17px Barlow,sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);min-height:46px;padding:8px 10px;cursor:pointer}
+.floors button b{font-weight:600}.floors button:hover{background:var(--sky)}.floors button[aria-pressed=true]{background:var(--supply);color:#fff}
+</style>
+<main>
+<section id="work"><div class="wrap">
+<h2>Projects</h2>
+<div class="filter" role="group" aria-label="Show projects by category">
+<button type="button" data-cat="all" aria-pressed="true">All</button>
+<button type="button" data-cat="building-systems" aria-pressed="false">HVAC and controls</button>
+<button type="button" data-cat="architecture" aria-pressed="false">Floor plans</button>
+<button type="button" data-cat="mechanical" aria-pressed="false">Mechanical design</button>
+<button type="button" data-cat="in-progress" aria-pressed="false">Coming next</button>
+</div>
 
-<section id="work">
-  <div class="wrap">
-    <div class="sh"><span class="n">01</span><h2>Selected work</h2></div>
-    <div class="cats" role="navigation" aria-label="Project categories"><a href="#architecture"><i style="background:var(--cad)"></i>Architectural design</a><a href="#building-systems"><i style="background:var(--bim)"></i>Building systems</a><a href="#mechanical"><i style="background:var(--sw)"></i>Mechanical drawing</a><a href="#in-progress"><i style="background:var(--fea)"></i>In progress</a></div>
-    <div class="group" id="architecture">
-      <div class="gh"><span class="sw" style="background:var(--cad)"></span><b>Architectural Design</b><span>AutoCAD · floor plans &amp; 3D</span></div>
-<article id="mpac">
-<div class="mp-head"><div><small>MPAC &nbsp; / &nbsp; MISSISSAUGA, ON</small><h3>6925 Century Avenue</h3></div><a class="btn primary" href="mpac-tower-3d.html" target="_blank" rel="noopener">Explore in 3D ↗</a></div>
-<p>Exploring flexible workplace design through three office floor concepts, balancing functionality, collaboration and spatial efficiency within an existing five-storey building.</p>
-<div class="mp-grid"><a id="mp-view" href="MPAC_A-101.pdf" target="_blank" rel="noopener"><img id="mp-img" src="mp1.png" alt="A-101 Lobby and Unit 1 floor plan"></a><div><small>2D FLOOR PLANS &nbsp; / &nbsp; A-101 – A-105</small>
-<button type="button" aria-pressed="true" data-level="1"><b>A-101</b> Lobby & Unit 1 <span>Existing</span></button>
-<button type="button" aria-pressed="false" data-level="2"><b>A-102</b> Client services <span>Concept</span></button>
-<button type="button" aria-pressed="false" data-level="3"><b>A-103</b> Project studio <span>Concept</span></button>
-<button type="button" aria-pressed="false" data-level="4"><b>A-104</b> Focused work <span>Concept</span></button>
-<button type="button" aria-pressed="false" data-level="5"><b>A-105</b> Open office <span>Existing</span></button>
-<a aria-live="polite" id="mp-pdf" class="btn" href="MPAC_A-101.pdf" target="_blank" rel="noopener">Open A-101 PDF ↗</a></div></div></article>
+<section class="cat" id="building-systems">
+<header><h2>HVAC and controls</h2><p>One 200 m² office taken from floor plan to loads, ducts and control sequence. These are concept and study drawings, not for construction.</p></header>
+<article class="wide" id="office">
+<a class="shot plan" href="office-3d.html" target="_blank" rel="noopener"><img src="img/office-plan.jpg" width="1104" height="1062" loading="lazy" alt="Top view of the 3D office model with room names, areas and dimensions"></a>
+<div><h3>200 m² office in 3D</h3><p>The full office with supply ducts, diffusers, exhaust fans, hot and cold water, and drains. Turn HVAC and plumbing on or off, or walk through the rooms.</p>
+<div class="row"><a class="btn go" href="office-3d.html" target="_blank" rel="noopener">Open 3D model</a></div>
+<details><summary>What it includes</summary><ul><li>Supply ducts from the air handling unit, relief grilles, exhaust fans and sensors</li><li>Water heater, meter and backflow preventer</li><li>Sanitary drain, floor drains, cleanout and roof vents</li><li>Built with three.js from the AutoCAD plan</li></ul></details>
+<p class="note">Sheet M-101 shows the first layout with nine private offices. The 3D model, M-102 and the load workbook use the revised layout with five.</p></div>
+</article>
+<div class="grid">
+<article class="item"><button type="button" class="shot" data-full="closed-office-plan.jpg"><img src="img/m101.jpg" width="1200" height="852" loading="lazy" alt="Floor plan with outdoor air, relief, exhaust and temperature sensor locations"></button>
+<h3>Floor plan and outdoor air</h3><p>Room layout with accessible washrooms and the outdoor air each room needs.</p>
+<div class="links"><a href="closed-office-M-101.pdf" target="_blank" rel="noopener">Sheet M-101 (PDF)</a></div>
+<details><summary>Details</summary><ul><li>Two barrier-free washrooms with 1500 mm turning circles</li><li>Supply, relief, exhaust and sensor locations</li><li>AutoCAD and AutoLISP, A3 at 1:100, Rev C</li></ul></details></article>
+<article class="item"><button type="button" class="shot" data-full="office-m102-plan.jpg"><img src="img/m102.jpg" width="1200" height="773" loading="lazy" alt="Supply duct layout with round ducts, diffusers and air handling unit"></button>
+<h3>Supply duct layout</h3><p>Ducts sized by the equal friction method from each room’s cooling load.</p>
+<dl class="nums"><div><dt>supply air</dt><dd>705 L/s</dd></div><div><dt>friction rate</dt><dd>1.0 Pa/m</dd></div><div><dt>main duct</dt><dd>Ø400 mm</dd></div></dl>
+<div class="links"><a href="office-M-102.pdf" target="_blank" rel="noopener">Sheet M-102 (PDF)</a><a href="office-M-102.dxf" download>AutoCAD file (DXF)</a></div>
+<details><summary>Details</summary><ul><li>Main steps down Ø400, Ø350, Ø300, with Ø150 to Ø200 branches</li><li>Up to 6 m/s in mains and 4.5 m/s in branches</li><li>Diffuser and equipment schedules, plenum return</li><li>Study example that I am redrawing in AutoCAD</li></ul></details></article>
+<article class="item"><button type="button" class="shot" data-full="office-loads-chart.png"><img src="img/loads.jpg" width="1200" height="744" loading="lazy" alt="Bar chart of heating and cooling load for each room"></button>
+<h3>Heating and cooling loads</h3><p>An Excel workbook that calculates each room under Toronto design conditions and feeds the duct sizes.</p>
+<dl class="nums"><div><dt>heating</dt><dd>10.4 kW</dd></div><div><dt>cooling coil</dt><dd>12.7 kW</dd></div><div><dt>formulas</dt><dd>538</dd></div></dl>
+<div class="links"><a href="Office_200m2_Loads.xlsx" download>Workbook (Excel)</a></div>
+<details><summary>Details</summary><ul><li>Walls, glass, roof, slab edge, infiltration and ventilation after the ERV</li><li>Solar by orientation, people, lighting and equipment</li><li>Outdoor air 112 L/s per ASHRAE 62.1</li><li>Study example; I am checking each input</li></ul></details></article>
+<article class="item"><button type="button" class="shot" data-full="office-m103-controls.jpg"><img src="img/m103.jpg" width="1200" height="1022" loading="lazy" alt="Air handling unit control schematic with points list and sequence of operations"></button>
+<h3>Air handling unit controls</h3><p>How sensors, dampers and valves work together to hold indoor conditions, with a points list and sequence of operations.</p>
+<div class="links"><a href="office-M-103.pdf" target="_blank" rel="noopener">Sheet M-103 (PDF)</a></div>
+<details><summary>Details</summary><ul><li>ERV wheel, MERV 13 filter, hot-water coil, two-stage DX cooling and VFD fan</li><li>Points list for a BACnet DDC controller</li><li>CO₂ demand control, economizer and supply-air reset</li><li>Freezestat and smoke detector safeties, night set-back</li><li>Study example</li></ul></details></article>
+</div></section>
+
+<section class="cat" id="architecture">
+<header><h2>Floor plans</h2><p>Office and house layouts drawn in AutoCAD, each with a 3D model.</p></header>
+<article class="wide" id="mpac">
+<a class="shot" id="mp-view" href="MPAC_A-103.pdf" target="_blank" rel="noopener"><img id="mp-img" src="mp3.png" width="1400" height="906" loading="lazy" alt="A-103 Project studio floor plan"></a>
+<div><h3>6925 Century Avenue, Mississauga</h3><p>Three new office floor concepts inside an existing five-storey building. Pick a floor to see its plan.</p>
+<div class="floors" role="group" aria-label="Floor plans">
+<button type="button" data-level="1" aria-pressed="false"><b>A-101</b><span>Lobby and Unit 1</span><span>Existing</span></button>
+<button type="button" data-level="2" aria-pressed="false"><b>A-102</b><span>Client services</span><span>Concept</span></button>
+<button type="button" data-level="3" aria-pressed="true"><b>A-103</b><span>Project studio</span><span>Concept</span></button>
+<button type="button" data-level="4" aria-pressed="false"><b>A-104</b><span>Focused work</span><span>Concept</span></button>
+<button type="button" data-level="5" aria-pressed="false"><b>A-105</b><span>Open office</span><span>Existing</span></button>
+</div>
+<div class="row"><a class="btn go" href="mpac-tower-3d.html" target="_blank" rel="noopener">Open 3D model</a><a class="btn" id="mp-pdf" href="MPAC_A-103.pdf" target="_blank" rel="noopener">A-103 (PDF)</a></div></div>
+</article>
+<article class="wide" style="margin-bottom:0">
+<a class="shot" href="house-plan-3d/" target="_blank" rel="noopener"><img src="img/house.jpg" width="1200" height="771" loading="lazy" alt="Two cutaway house models side by side, one open plan and one divided into rooms"></a>
+<div><h3>House plan, open or divided</h3><p>The same 7.2 × 10 m house in two layouts, to compare an open plan with separate kitchen, dining and living rooms.</p>
+<div class="row"><a class="btn go" href="house-plan-3d/" target="_blank" rel="noopener">Open 3D model</a><button type="button" class="btn" style="font:inherit;font-weight:600;cursor:pointer" data-full="house-plan-3d/img/house_plan_2D.png">See 2D plans</button></div>
+<details><summary>Details</summary><ul><li>The whole drawing is generated with AutoLISP</li><li>3D solids come from the same plan data</li><li>Concept; dimensions read from a reference image</li></ul></details></div>
+</article></section>
+
+<section class="cat" id="mechanical">
+<header><h2>Mechanical design</h2><p>Rotating equipment: moving air and moving water.</p></header>
+<div class="grid">
+<article class="item"><button type="button" class="shot" data-full="air-fan.jpg"><img src="img/fan.jpg" width="1200" height="848" loading="lazy" alt="Dimensioned drawing of a centrifugal fan with a 24-blade impeller"></button>
+<h3>Centrifugal fan</h3><p>AutoCAD drawing of a 24-blade fan in its duct, with inlet and outlet filters. Drawn on A4 at 1:8.</p></article>
+<article class="item"><a class="shot" href="pump.html"><img src="img/pump.svg" width="660" height="440" loading="lazy" alt="Diagram of a solar panel driving a pump that waters crops"></a>
+<h3>Solar-powered water pump</h3><p>I led a four-student team at Beykent University that designed an irrigation pump, using AutoCAD for design and ANSYS for simulation.</p>
+<div class="links"><a href="pump.html">About the pump</a></div></article>
+</div></section>
+
+<style>
+#in-progress ul{list-style:none;margin:0;padding:0}
+#in-progress li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 110px;gap:4px 28px;padding:14px 0;border-bottom:1px solid var(--line)}
+#in-progress b{font-weight:600}#in-progress .now{color:var(--exhaust);font-weight:600}
+@media(max-width:700px){#in-progress li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cat" id="in-progress">
+<header id="roadmap"><h2>Coming next</h2><p>The next steps for the same office: equipment, a coordinated model, then airflow.</p></header>
+<ul>
+<li><b>Air handling unit, SolidWorks</b><span>Fan, filters and coils fitted into one assembly</span><span class="now">In progress</span></li>
+<li><b>Building model, Revit</b><span>The office plan as a 3D model with sections and sheets</span><span>Planned</span></li>
+<li><b>Ducts and pipes, Revit MEP</b><span>Clash checks and space for equipment access</span><span>Planned</span></li>
+<li><b>Centrifugal pump, SolidWorks</b><span>Components, exploded view and manufacturing drawings</span><span>Planned</span></li>
+<li><b>Office airflow, ANSYS</b><span>Finding drafts and areas with poor circulation</span><span>Planned</span></li>
+</ul></section>
+</div></section>
+
+<style>
+.band{background:var(--sky)}.band .wrap{padding-block:72px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px}
+.band h2{margin-bottom:26px}.job{padding-bottom:24px}.job h3{font-size:22px}.job p+p{margin-top:6px}.job .when{color:var(--soft)}
+.band dl{margin:0}.band dt{font-weight:600;font-size:18px}.band dd{margin:2px 0 20px}
+@media(max-width:820px){.band .wrap{grid-template-columns:minmax(0,1fr);padding-block:56px;gap:40px}}
+</style>
+<div class="band"><div class="wrap">
+<section id="experience"><h2>Experience and education</h2>
+<div class="job"><h3>Building Systems Engineering Technician</h3><p class="when">Seneca Polytechnic, Toronto. Sep 2026 to Aug 2028 (expected)</p><p>HVAC, plumbing, electrical systems and sustainable design.</p></div>
+<div class="job"><h3>Mechanical engineering intern</h3><p class="when">ERK PLAST Makine Sanayi, Istanbul. Jun 2020 to Sep 2021</p><p>Supported equipment assembly, preventive maintenance checks and quality inspections. Prepared 3D models and drawings in SolidWorks.</p></div>
+<div class="job"><h3>Mechanical engineering studies</h3><p class="when">Beykent University, Istanbul. Sep 2019 to Jun 2022</p></div>
+<div class="job"><h3>Building panel installer, part-time</h3><p class="when">About 6 months</p><p>Installed panels on buildings as part of on-site construction work.</p></div>
+</section>
+<section id="skills"><h2>Skills</h2><dl>
+<dt>Drawing and modelling</dt><dd>AutoCAD, AutoLISP, SolidWorks, basic Revit MEP</dd>
+<dt>HVAC</dt><dd>Load calculations, duct sizing, outdoor air, control sequences</dd>
+<dt>Analysis</dt><dd>Excel, ANSYS, MATLAB, Python</dd>
+<dt>Certificates</dt><dd>SolidWorks, MATLAB Fundamentals, OSHA safety</dd>
+<dt>Languages</dt><dd>English and Turkish</dd>
+<dt>Driving</dt><dd>Ontario Class G licence, own vehicle</dd>
+</dl></section>
+</div></div>
+</main>
+
+<style>
+footer{background:var(--ink);color:#fff}footer .wrap{padding-block:72px 32px}footer a{color:#fff}
+footer .mail{display:inline-block;font:700 clamp(25px,5vw,54px)/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin:18px 0 14px;overflow-wrap:anywhere;text-underline-offset:.12em;text-decoration-thickness:2px}
+footer small{display:block;font-size:15px;margin-top:48px;color:#b9cddd}
+dialog{border:0;padding:0;margin:auto;max-width:96vw;max-height:94vh;background:#fff}dialog::backdrop{background:rgba(6,24,40,.88)}
+dialog img{max-width:96vw;max-height:calc(94vh - 54px)}dialog button{display:block;width:100%;min-height:54px;font:600 17px Barlow,sans-serif;border:0;background:#fff;color:var(--ink);cursor:pointer}
+</style>
+<footer id="contact"><div class="wrap"><h2>Contact</h2><a class="mail" href="mailto:erayozdemirtr@gmail.com">erayozdemirtr@gmail.com</a>
+<div class="links"><a href="https://www.linkedin.com/in/ozdemir-eray/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Hamfoter" target="_blank" rel="noopener">GitHub</a><a href="Eray-Ozdemir-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></div>
+<small>© 2026 Eray Ozdemir. North York, Ontario.</small></div></footer>
+<dialog id="zoom" aria-label="Enlarged drawing"><button type="button">Close</button><img alt=""></dialog>
+
 <script>
-const levels=document.querySelectorAll('#mpac button');
-levels.forEach(b=>b.onclick=()=>{
-const i=b.dataset.level;
-levels.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
-const img=document.getElementById('mp-img'),pdf=document.getElementById('mp-pdf');
-img.src='mp'+i+'.png';img.alt=b.innerText+' floor plan';
-document.getElementById('mp-view').href=pdf.href='MPAC_A-10'+i+'.pdf';
-pdf.textContent='Open A-10'+i+' PDF ↗';
+{
+const $$=s=>[...document.querySelectorAll(s)], cats=$$('.cat'), tabs=$$('.filter button');
+const show=c=>{tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===c));cats.forEach(s=>s.hidden=c!=='all'&&s.id!==c)};
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.cat));
+
+const floors=$$('.floors button'), img=document.getElementById('mp-img'), pdf=document.getElementById('mp-pdf'), view=document.getElementById('mp-view');
+const base=pdf.getAttribute('href').replace(/3\.pdf$/,'');
+floors.forEach(b=>b.onclick=()=>{
+  const i=b.dataset.level;
+  floors.forEach(t=>t.setAttribute('aria-pressed',t===b));
+  img.src='mp'+i+'.png';img.alt='A-10'+i+' '+b.children[1].textContent+' floor plan';
+  pdf.href=view.href=base+i+'.pdf';pdf.textContent='A-10'+i+' (PDF)';
 });
+
+const z=document.getElementById('zoom'), zi=z.querySelector('img');
+$$('[data-full]').forEach(b=>b.onclick=()=>{const t=b.querySelector('img');zi.src=b.dataset.full;zi.alt=t?t.alt:'2D plans of both house layouts';z.showModal()});
+z.onclick=()=>z.close();
+}
 </script>
-      <article class="feature">
-        <a class="img" href="house-plan-3d/" target="_blank" rel="noopener" style="cursor:pointer" aria-label="Open the interactive 3D house model">
-          <img src="house-plan-3d/img/house-3d-web.jpg?v=2" style="width:100%;height:100%;object-fit:cover;background:#e9e3d8" alt="Cutaway 3D model of two versions of a 7.2 by 10 m house: an open plan and a plan divided into kitchen, dining and living rooms" loading="lazy">
-        </a>
-        <div class="body">
-          <h3>House plan · open vs divided</h3>
-          <p>A 7.2 × 10 m house drawn in AutoCAD in two layouts, then extruded into a 3D model to compare an open plan with separate kitchen, dining and living rooms.</p>
-          <ul>
-            <li>2D plans with walls, doors, windows, stairs, WC and furniture on separate layers</li>
-            <li>3D solids from the same plan data: 2.8 m walls, lintels, sills, glazing and stepped stairs</li>
-            <li>Whole drawing generated with AutoLISP (<code>HOUSEPLAN</code> / <code>HOUSE3D</code>)</li>
-            <li>Interactive cutaway model in the browser; works on phones</li>
-          </ul>
-          <dl class="meta"><dt>Tool</dt><dd>AutoCAD 2027 · AutoLISP · three.js</dd><dt>Size</dt><dd>7.2 × 10 m · units mm</dd><dt>Status</dt><dd>Concept · dimensions read from a reference image</dd></dl>
-          <div class="chips"><span class="chip">Floor plans</span><span class="chip">3D solids</span><span class="chip">AutoLISP</span><span class="chip">3D visualisation</span></div>
-          <div class="actions">
-            <a class="btn primary" href="house-plan-3d/" target="_blank" rel="noopener">Open 3D model →</a>
-            <a class="btn" href="#" data-open="house-plan-3d/img/house_plan_2D.png?v=2" data-cap="Plan A (open) and Plan B (divided) · AutoCAD">2D plans</a>
-            <a class="btn" href="#" data-open="house-plan-3d/img/house_render.png?v=2" data-cap="AutoCAD render · SE isometric">AutoCAD render</a>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <div class="group" id="building-systems">
-      <div class="gh"><span class="sw" style="background:var(--bim)"></span><b>Building Systems Design</b><span>HVAC · plumbing · controls</span></div>
-    <article id="office"><div class="office-title"><div><small>BUILDING SYSTEMS DESIGN</small><h3>200 m² Closed-Plan Office</h3></div><a class="btn primary" href="office-3d.html" target="_blank" rel="noopener">Explore in 3D ↗</a></div><p style="padding:0 clamp(16px,3vw,34px);margin:0 0 24px;color:var(--muted)">An integrated building systems project exploring architectural planning, HVAC design, plumbing and intelligent building controls.</p><div class="feature">
-        <div class="img" data-full="closed-office-plan.jpg" data-cap="Closed-plan office · floor plan with M-02 outdoor-air concept">
-          <img src="closed-office-plan.jpg" alt="Floor plan of a 200 m² closed-plan office with HVAC symbols and outdoor air table" loading="lazy">
-        </div>
-        <div class="body">
-          <h4>2D floor plan &amp; outdoor air</h4>
-          <p>Space planning and outdoor air distribution designed around occupant needs, accessibility and indoor air quality.</p><p style="color:var(--muted);font-size:14px"><strong>Plan revision</strong> · M-101 shows nine private offices. The 3D model, M-102 and load workbook use a revised layout with five private offices and a larger reception area.</p>
-          <ul>
-            <li>Room layout with furniture, doors, windows and full dimension chains</li>
-            <li>Two barrier-free washrooms with 1500 mm turning circles, accessible reception counter and power door operator</li>
-            <li>East-corridor emergency exit; kitchen kept away from the washrooms</li>
-            <li>Supply, relief, exhaust and sensor layout, with an outdoor-air table (Vbz = Rp·P + Ra·A)</li>
-            <li>A3 sheet at 1:100 with title block, north arrow and scale bar</li>
-          </ul>
-          <dl class="meta"><dt>Tool</dt><dd>AutoCAD 2027 · AutoLISP</dd><dt>Sheet</dt><dd>M-101 · A3 · 1:100</dd><dt>Status</dt><dd>Concept · Rev C</dd></dl>
-          <div class="chips"><span class="chip">Layers</span><span class="chip">Dimensioning</span><span class="chip">Hatching</span><span class="chip">Plot to PDF</span><span class="chip">Barrier-free design</span></div>
-          <div class="actions">
-            <a class="btn" href="closed-office-M-101.pdf" target="_blank" rel="noopener">Open M-101 PDF ↗</a>
-            <a class="btn" href="#" data-open="closed-office-sheet.jpg" data-cap="Sheet M-101 · A3 · 1:100">Full sheet preview</a>
-          </div>
-        </div>
-      </div><div class="feature">
-        <a class="img" href="office-3d.html" target="_blank" rel="noopener" style="cursor:pointer" aria-label="Open the interactive 3D model">
-          <img src="office-3d.jpg" style="width:100%;height:auto;object-fit:contain" alt="Interactive 3D model of the 200 m² office with HVAC ducts, diffusers and water and drain pipes" loading="lazy">
-        </a>
-        <div class="body">
-          <h4>3D model · HVAC &amp; plumbing</h4>
-          <p>An interactive 3D environment visualizing the integration of mechanical systems within the architectural layout.</p>
-          <ul>
-            <li>Revised layout: two offices became a meeting room and copy/storage, with a 25.8 m² reception and marked entrance and emergency exit</li>
-            <li>Supply ducts from an AHU, supply diffusers, relief grilles, exhaust fans and sensors</li>
-            <li>Domestic cold and hot water with a water heater, meter and backflow preventer</li>
-            <li>Sanitary drain to the sewer, floor drains, cleanout and roof vents</li>
-            <li>Overview, walk, plan and auto-tour views; works on phones</li>
-          </ul>
-          <dl class="meta"><dt>Built with</dt><dd>three.js · plan data from AutoCAD</dd><dt>Controls</dt><dd>H = HVAC · P = plumbing · 1–4 = views</dd><dt>Status</dt><dd>Concept · schematic routing</dd></dl>
-          <div class="chips"><span class="chip">3D visualisation</span><span class="chip">HVAC layout</span><span class="chip">Plumbing</span><span class="chip">Walkthrough</span></div>
-          <div class="actions">
-            <a class="btn primary" href="office-3d.html" target="_blank" rel="noopener">Open 3D model →</a>
-          </div>
-        </div>
-      </div><div class="feature">
-        <div class="img" data-full="office-m102-plan.jpg" data-cap="M-102 · HVAC supply duct layout · equal friction 1.0 Pa/m">
-          <img src="office-m102-plan.jpg" alt="HVAC supply duct layout for the 200 m² office with round ducts, 13 supply diffusers, return grilles, exhaust fans and AHU-1" loading="lazy">
-        </div>
-        <div class="body">
-          <h4>HVAC supply duct layout · M-102</h4>
-          <p>A ductwork design study connecting room-specific cooling loads with airflow requirements and duct sizing.</p>
-          <ul>
-            <li>705 L/s supply: main Ø400 → Ø350 → Ø300 along the corridors, Ø150–Ø200 branches</li>
-            <li>Round galvanized duct at 1.0 Pa/m, max 6 m/s in mains and 4.5 m/s in branches</li>
-            <li>Diffuser and equipment schedules, plenum return to the AHU, washroom and kitchen exhaust fans</li>
-            <li>DXF file opens in AutoCAD with layers M-DUCT-SUP, M-DIFF, M-GRILLE and M-EQPT</li>
-          </ul>
-          <dl class="meta"><dt>Method</dt><dd>Equal friction · Darcy–Colebrook</dd><dt>Sheet</dt><dd>M-102 · A3 · 1:100</dd><dt>Status</dt><dd>Study example · redrawing in AutoCAD</dd></dl>
-          <div class="chips"><span class="chip">Duct sizing</span><span class="chip">Air distribution</span><span class="chip">Schedules</span><span class="chip">AutoCAD layers</span></div>
-          <div class="actions">
-            <a class="btn" href="office-M-102.pdf" target="_blank" rel="noopener">Open M-102 PDF ↗</a>
-            <a class="btn" href="office-M-102.dxf" download>DXF for AutoCAD</a>
-          </div>
-        </div>
-      </div><div class="feature">
-        <div class="img" data-full="office-loads-chart.png" data-cap="Room design loads · heating and cooling">
-          <img src="office-loads-chart.png" alt="Bar chart of heating and cooling design loads for each room of the office" loading="lazy">
-        </div>
-        <div class="body">
-          <h4>Heating &amp; cooling loads · Excel</h4>
-          <p>A dynamic calculation model evaluating room-by-room thermal loads under Toronto design conditions.</p>
-          <ul>
-            <li>Heating 10.4 kW (52 W/m²): walls, glass, roof, slab edge, infiltration and ventilation after the ERV</li>
-            <li>Cooling coil 12.7 kW (3.6 tons): solar by orientation, people, lighting, equipment and latent loads</li>
-            <li>Outdoor air 112 L/s per ASHRAE 62.1 (Rp·Pz + Ra·Az)</li>
-            <li>Supply airflow per room feeds the duct design on M-102</li>
-          </ul>
-          <dl class="meta"><dt>Tool</dt><dd>Excel · 5 sheets, 538 formulas</dd><dt>Method</dt><dd>Steady-state heating · simplified peak cooling</dd><dt>Status</dt><dd>Study example · checking each input</dd></dl>
-          <div class="chips"><span class="chip">Load calculation</span><span class="chip">Psychrometrics</span><span class="chip">ASHRAE 62.1</span><span class="chip">Energy recovery</span></div>
-          <div class="actions">
-            <a class="btn" href="Office_200m2_Loads.xlsx" download>Download workbook (.xlsx)</a>
-          </div>
-        </div>
-      </div><div class="feature">
-        <div class="img" data-full="office-m103-controls.jpg" data-cap="M-103 · AHU-1 control schematic and sequence of operations">
-          <img src="office-m103-controls.jpg" alt="Control schematic of AHU-1 with ERV, filter, heating and cooling coils, supply fan, sensors, points list and sequence of operations" loading="lazy">
-        </div>
-        <div class="body">
-          <h4>AHU controls &amp; sequence of operations · M-103</h4>
-          <p>A building automation study exploring how sensors, dampers and valves work together to regulate indoor conditions.</p>
-          <ul>
-            <li>ERV wheel, MERV 13 filter, hot-water heating coil, two-stage DX cooling and a VFD supply fan</li>
-            <li>Points list (AI / AO / BI / BO) for a BACnet DDC controller</li>
-            <li>Demand-controlled ventilation by return CO₂, economizer and supply-air reset</li>
-            <li>Freezestat and smoke-detector safeties, night set-back and filter alarms</li>
-          </ul>
-          <dl class="meta"><dt>Scope</dt><dd>Building automation · controls</dd><dt>Sheet</dt><dd>M-103 · A3</dd><dt>Status</dt><dd>Study example</dd></dl>
-          <div class="chips"><span class="chip">BAS / DDC</span><span class="chip">Points list</span><span class="chip">Sequence of operations</span><span class="chip">Energy recovery</span></div>
-          <div class="actions">
-            <a class="btn" href="office-M-103.pdf" target="_blank" rel="noopener">Open M-103 PDF ↗</a>
-          </div>
-        </div>
-      </div></article>
-    </div>
-
-    <div class="group" id="mechanical">
-      <div class="gh"><span class="sw" style="background:var(--sw)"></span><b>Mechanical Drawing</b><span>AutoCAD</span></div>
-
-      
-
-      <article class="feature">
-        <div class="img" data-full="air-fan.jpg" data-cap="Air fan · centrifugal fan in a duct">
-          <img src="air-fan.jpg" alt="Drawing of a centrifugal air fan with a 24-blade impeller inside a duct" loading="lazy">
-        </div>
-        <div class="body">
-          <h3>Centrifugal fan</h3>
-          <p>A detailed AutoCAD drawing exploring centrifugal fan geometry, impeller configuration and mechanical assembly.</p>
-          <ul>
-            <li>Blade pattern built with polar arrays</li>
-            <li>Filter hatching and dimension styles</li>
-            <li>Laid out on A4 at 1:8</li>
-          </ul>
-          <dl class="meta"><dt>Tool</dt><dd>AutoCAD</dd><dt>Sheet</dt><dd>A4 · 1:8</dd></dl>
-          <div class="chips"><span class="chip">Arrays</span><span class="chip">Hatching</span><span class="chip">Dimension styles</span></div>
-        </div>
-      </article>
-
-    </div>
-
-    <!-- 3D -->
-    <div class="group" id="in-progress">
-      <div class="gh"><span class="sw" style="background:var(--sw)"></span><b>3D Mechanical Design</b> · SolidWorks</div>
-      <div class="soon">
-        <div class="ph"><span class="st">In progress</span><h3>Air handling unit (AHU)</h3><p>Integrating essential HVAC components into a complete mechanical assembly.</p></div>
-        <div class="ph"><span class="st">Planned</span><h3>Centrifugal pump</h3><p>Exploring rotating equipment through component modelling and exploded assembly views.</p></div>
-        <div class="ph"><span class="st">Planned</span><h3>Technical drawings</h3><p>Developing manufacturing drawings, assembly documentation and bills of materials.</p></div>
-      </div>
-    </div>
-
-    <!-- BIM -->
-    <div class="group">
-      <div class="gh"><span class="sw" style="background:var(--bim)"></span><b>Building Design</b> · Revit · Revit MEP · Excel</div>
-      
-      <div class="soon">
-        <div class="ph"><span class="st">Planned</span><h3>3D building model</h3><p>Transforming architectural plans into a detailed Revit building model.</p></div>
-        <div class="ph"><span class="st">Planned</span><h3>Revit MEP model</h3><p>Coordinating mechanical equipment, ductwork and piping within a BIM environment.</p></div>
-      </div>
-    </div>
-
-    <!-- Analysis -->
-    <div class="group">
-      <div class="gh"><span class="sw" style="background:var(--fea)"></span><b>Engineering Analysis</b> · ANSYS</div>
-      <div class="soon">
-        <div class="ph"><span class="st">Planned</span><h3>Office airflow (CFD)</h3><p>Simulating airflow patterns to evaluate ventilation performance and occupant comfort.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <div class="sh"><span class="n">02</span><h2>Skills &amp; focus</h2></div>
-    <div class="skills">
-      <div class="skill"><div class="top"><span>Mechanical Drafting</span></div><h3>AutoCAD</h3><p>I use AutoCAD to draft floor plans and mechanical details, and AutoLISP to automate repetitive drawing tasks.</p></div>
-      <div class="skill"><div class="top"><span>Mechanical Design</span></div><h3>SolidWorks</h3><p>I model parts and assemblies in SolidWorks. My current focus is fitting fans, filters and coils into an air handling unit.</p></div>
-      <div class="skill"><div class="top"><span>Building Information Modelling</span></div><h3>Revit</h3><p>I plan to turn my 200 m² office layout into a coordinated 3D model with floor plans, sections and drawing sheets.</p></div>
-      <div class="skill"><div class="top"><span>Building Systems Coordination</span></div><h3>Revit MEP</h3><p>I plan to coordinate ductwork and piping in the office model, checking for clashes and space for equipment access.</p></div>
-      <div class="skill"><div class="top"><span>Computational Fluid Dynamics</span></div><h3>ANSYS</h3><p>I plan to simulate airflow from ceiling diffusers to identify areas with drafts or limited air circulation.</p></div>
-    </div>
-    <p class="mono" style="color:var(--dim);font-size:12px;margin-top:16px">The drawings in this portfolio were created in AutoCAD. My next steps are BIM coordination and airflow analysis.</p>
-  </div>
-</section>
-
-<section id="roadmap">
-  <div class="wrap">
-    <div class="sh"><span class="n">03</span><h2>Project roadmap</h2></div>
-    <p style="color:var(--muted);max-width:640px;margin:-16px 0 36px">From concept to simulation, my goal is to develop a complete digital building model that connects mechanical design, automation and energy performance.</p>
-    <ol class="road">
-      <li class="done"><span class="k">01</span> <span class="t">AutoCAD · 200 m² office floor plan (M-101)</span><span class="s">done</span></li>
-      <li class="done"><span class="k">02</span> <span class="t">AutoCAD · HVAC supply duct layout (M-102)</span><span class="s">study</span></li>
-      <li class="done"><span class="k">03</span> <span class="t">Excel · Heating and cooling loads</span><span class="s">study</span></li>
-      <li class="done"><span class="k">04</span> <span class="t">Controls · AHU-1 sequence of operations (M-103)</span><span class="s">study</span></li>
-      <li class="now"><span class="k">05</span> <span class="t">SolidWorks · Air handling unit (AHU)</span><span class="s">next</span></li>
-      <li class=""><span class="k">06</span> <span class="t">Revit · 3D model of the building</span><span class="s">planned</span></li>
-      <li class=""><span class="k">07</span> <span class="t">Revit MEP · HVAC and piping</span><span class="s">planned</span></li>
-      <li class=""><span class="k">08</span> <span class="t">ANSYS · Airflow analysis</span><span class="s">planned</span></li>
-    </ol>
-    <p class="mono" style="color:var(--dim);font-size:12px;margin-top:6px">study = a worked example I am now redrawing and checking myself.</p>
-  </div>
-</section>
-
-
-
-<section id="contact" style="border-bottom:0">
-  <div class="wrap">
-    <div class="sh"><span class="n">04</span><h2>Contact</h2></div>
-    <p style="color:var(--muted);margin:-16px 0 30px">I’d be glad to talk about any of these projects.</p>
-    <div class="contact" id="contact-cards"></div>
-  </div>
-</section>
-
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Eray Ozdemir</span><span>Built with plain HTML · hosted on GitHub Pages</span></div></footer>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image preview"><img alt=""><div class="cap"></div></div>
-
-<script>
-  /* ── Edit your details here ───────────────────────────── */
-  const CONFIG = {
-    program:  "",   // e.g. "Mechanical Engineering Technology"
-    email:    "erayozdemirtr@gmail.com",   // e.g. "eray@example.com"
-    linkedin: "https://www.linkedin.com/in/ozdemir-eray/",   // e.g. "https://www.linkedin.com/in/your-name"
-    github:   "https://github.com/Hamfoter"    // e.g. "https://github.com/your-name"
-  };
-  /* ─────────────────────────────────────────────────────── */
-
-  if (CONFIG.program) document.getElementById('program').textContent = 'Seneca Polytechnic · ' + CONFIG.program;
-  const cards = [];
-  if (CONFIG.email)    cards.push(['Email', CONFIG.email, 'mailto:' + CONFIG.email]);
-  if (CONFIG.linkedin) cards.push(['LinkedIn', CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/, ''), CONFIG.linkedin]);
-  if (CONFIG.github)   cards.push(['GitHub', CONFIG.github.replace(/^https?:\/\//, ''), CONFIG.github]);
-  cards.push(['Résumé', 'Download CV (PDF)', 'Eray-Ozdemir-Resume.pdf']);
-  const box = document.getElementById('contact-cards');
-  cards.forEach(([l, v, h]) => {
-    const a = document.createElement('a');
-    a.href = h; if (!h.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; }
-    a.innerHTML = '<div class="l"></div><div class="v"></div>';
-    a.querySelector('.l').textContent = l; a.querySelector('.v').textContent = v;
-    box.appendChild(a);
-  });
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  const lb = document.getElementById('lb'), lbi = lb.querySelector('img'), lbc = lb.querySelector('.cap');
-  function openLB(src, cap){ lbi.src = src; lbi.alt = cap || ''; lbc.textContent = cap || ''; lb.classList.add('open'); }
-  document.querySelectorAll('[data-full]').forEach(el => el.addEventListener('click', () => openLB(el.dataset.full, el.dataset.cap)));
-  document.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openLB(el.dataset.open, el.dataset.cap); }));
-  lb.addEventListener('click', () => lb.classList.remove('open'));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
-</script>
-<script>document.querySelectorAll("[data-full]").forEach(e=>{e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-label","Enlarge "+e.dataset.cap);e.onkeydown=k=>{if(k.key==="Enter"||k.key===" "){k.preventDefault();e.click()}}})</script></body>
+</body>
 </html>
