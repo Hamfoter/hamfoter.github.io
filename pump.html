@@ -1,3 +1,116 @@
-<!doctype html><html lang="en-CA"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solar-powered water pump | Eray Ozdemir</title><link rel="stylesheet" href="portfolio.css"><body><header><a href="index.html">Eray Ozdemir</a><nav><a href="index.html#work">Projects</a><a href="about.html">About</a><a href="Eray-Ozdemir-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a><a href="#contact">Contact</a></nav></header>
-<div class="sky"><div class="wrap"><small>04 / Beykent University · Mechanical engineering</small><h1>Solar-powered water pump</h1><p>I led a four-student team designing a solar-powered water pump for agricultural irrigation.</p><div class="actions"><a href="#work">View project ↓</a></div></div></div>
-<main class="wrap" id="work"><div class="pair"><div><svg viewBox="0 0 660 400" role="img" aria-label="Concept diagram showing solar power driving a pump to irrigate crops" xmlns="http://www.w3.org/2000/svg"><path fill="#f1f8fb" d="M0 0H660V400H0Z"/><circle cx="110" cy="82" r="28" fill="#efa936"/><g fill="none" stroke="#133f59" stroke-width="4"><path fill="#82c2e0" d="M55 204l45-82h148l-45 82z"/><path d="M70 177h148M85 150h148M92 204l45-82m-8 82l45-82m-8 82l45-82M147 204v50m-40 0h80M223 176h101v28"/><circle cx="324" cy="240" r="36" fill="white"/><path d="M305 221l39 19-39 19z" fill="#1689ac"/><path stroke="#1689ac" stroke-width="8" d="M324 276v30h-70m106-66h65v-88h148v19"/><path stroke="#1689ac" stroke-dasharray="6 6" d="M573 176v48m-6-48l-40 47m52-47l40 47"/><path d="M470 274h155m-82 0v-33m35 33v-33m-70 33v-33" stroke="#3f866b"/></g><g fill="#143950" font-family="Arial" font-size="16" text-anchor="middle"><text x="148" y="350">Solar power</text><text x="324" y="350">Water pump</text><text x="549" y="350">Irrigation</text></g></svg><small>Illustrative concept · Not to scale</small></div><div><h2>From sunlight to irrigation</h2><p>We studied solar energy and pump mechanisms to understand how a solar supply could drive water delivery for crops.</p><p>I used AutoCAD for the design and ANSYS for simulation.</p></div></div><a class="next" href="index.html#work">All projects →</a></main><footer id="contact"><strong>Eray Ozdemir · North York, ON</strong><a href="mailto:erayozdemirtr@gmail.com">erayozdemirtr@gmail.com</a><a href="https://www.linkedin.com/in/ozdemir-eray/">LinkedIn ↗</a><a href="https://github.com/Hamfoter">GitHub ↗</a></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar-powered water pump | Eray Ozdemir</title>
+<meta name="description" content="Solar-powered irrigation pump designed by a four-student team led by Eray Ozdemir at Beykent University, using AutoCAD and ANSYS.">
+<link rel="canonical" href="https://eray-ozdemir.com/pump.html">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
+/* Same colours and type as index.html */
+:root{--ink:#0a2740;--soft:#41586b;--line:#c9d6e0;--supply:#1450b8;--exhaust:#c8430f;--sky:#d6ecfb;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,72px);font-weight:700;letter-spacing:-.015em}
+h2{font-size:clamp(28px,3vw,36px);font-weight:700}h3{font-size:22px;font-weight:600}
+p{margin:0;max-width:66ch}img{display:block;max-width:100%;height:auto}a{color:var(--supply)}
+.wrap{max-width:1200px;margin:auto;padding-inline:24px}
+:focus-visible{outline:3px solid var(--exhaust);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:4px 24px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{color:var(--supply)}
+nav .me{font:700 22px "Barlow Semi Condensed",Barlow,sans-serif}nav div div{display:flex;gap:26px}
+@media(max-width:560px){nav .me{display:none}nav div div{width:100%;justify-content:space-between;gap:8px}}
+.hero{background:linear-gradient(90deg,#d6ecfbd9,#d6ecfb80 50%,transparent 75%),url(img/sky.jpg) center/cover var(--sky)}
+.hero .wrap{padding-block:56px 60px}.hero p{font-size:20px;line-height:1.5;margin-top:18px;max-width:54ch}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 40px;margin:0;padding-block:28px;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--soft);font-size:16px}.facts dd{margin:2px 0 0;font-weight:600;font-size:18px;line-height:1.35}
+.part{padding-top:56px}.part>h2{border-top:4px solid var(--ink);padding-top:16px;margin-bottom:22px}
+.split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.two h3{margin-bottom:8px}
+figure{margin:0}figure img{width:100%;border:1px solid var(--line)}
+.note{color:var(--soft);font-size:16px;margin-top:12px}
+.key{list-style:none;margin:0;padding:0;counter-reset:k}
+.key li{counter-increment:k;display:grid;grid-template-columns:30px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.key li:first-child{padding-top:0}
+.key li:before{content:counter(k);width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;font-weight:600;font-size:16px;line-height:24px;text-align:center}
+.key b{display:block;font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:24px}caption{text-align:left;font-weight:600;padding-bottom:10px}
+th,td{text-align:left;vertical-align:top;padding:12px 20px 12px 0;border-bottom:1px solid var(--line);font-weight:400}
+thead th{color:var(--soft);font-size:16px;border-bottom:2px solid var(--ink)}tbody th{font-weight:600}
+td:last-child,th:last-child{text-align:right;padding-right:0;white-space:nowrap;font-variant-numeric:tabular-nums}td:last-child{font-weight:600}
+.end{padding-block:48px 72px;font-weight:600}
+@media(max-width:820px){.split,.two{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.split{gap:26px}}
+@media(max-width:600px){thead{display:none}tbody tr{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--line)}tbody th,tbody td{border:0;padding:0}tbody td:nth-child(2){grid-row:2;grid-column:1/-1;color:var(--soft)}}
+footer{background:var(--ink);color:#fff}footer a{color:#fff}
+footer .wrap{padding-block:40px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}footer strong{font-weight:600;margin-right:auto}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="index.html">Eray Ozdemir</a><div><a href="index.html#work">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>Solar-powered water pump</h1>
+<p>An irrigation pump for agriculture that runs on solar power. I led the four-student team that designed it at Beykent University.</p>
+</div></header>
+
+<main class="wrap" id="work">
+<dl class="facts">
+<div><dt>My role</dt><dd>Team lead, four students</dd></div>
+<div><dt>Where</dt><dd>Beykent University, Istanbul</dd></div>
+<div><dt>Field</dt><dd>Mechanical engineering</dd></div>
+<div><dt>Software</dt><dd>AutoCAD, ANSYS</dd></div>
+</dl>
+
+<section class="part"><h2>The design problem</h2>
+<div class="two">
+<p>The aim was to deliver irrigation water using sunlight as the energy source. We studied solar energy and pump mechanisms together, because the supply and the pump have to suit each other.</p>
+<p>A solar panel’s output rises and falls with the sun, while the pump needs enough power to lift water to the field and overcome friction in the pipe. Matching the two is the central problem in this kind of system.</p>
+</div></section>
+
+<section class="part"><h2>What I did</h2>
+<div class="two">
+<div><h3>Team lead</h3><p>I led the team of four through the study and design of the pump.</p></div>
+<div><h3>Design and simulation</h3><p>I used AutoCAD for the design and ANSYS for simulation.</p></div>
+</div></section>
+
+<section class="part"><h2>How the system works</h2>
+<div class="split">
+<figure><img src="img/pump.svg" width="960" height="640" alt="Side view of a solar pumping system. A solar panel feeds a controller, which drives a motor and pump. The pump draws water from a source below ground level and delivers it through a pipe to an irrigation line on higher ground.">
+<figcaption class="note">Illustrative diagram of a typical solar pumping system, not to scale. It was drawn for this page and is not the team’s AutoCAD drawing.</figcaption></figure>
+<ol class="key">
+<li><span><b>Solar panel</b>Converts sunlight to DC power.</span></li>
+<li><span><b>Controller</b>Matches the pump to the power available.</span></li>
+<li><span><b>Motor and pump</b>Turn electrical power into flow and pressure.</span></li>
+<li><span><b>Water source</b>The suction pipe draws through a strainer.</span></li>
+<li><span><b>Delivery pipe</b>Carries water up to field level. Its length and diameter set the friction loss.</span></li>
+<li><span><b>Irrigation line</b>Distributes the water to the crop.</span></li>
+</ol>
+</div></section>
+
+<section class="part"><h2>Sizing a solar pump</h2>
+<p>Sizing starts with the water the field needs and works back to the panel. This example shows the method with round numbers.</p>
+<table><caption>Example calculation with assumed inputs, not results from the team’s project</caption>
+<thead><tr><th scope="col">Step</th><th scope="col">Calculation</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Flow rate</th><td>20 m³ of water a day ÷ 5 peak sun hours</td><td>4 m³/h</td></tr>
+<tr><th scope="row">Total head</th><td>12 m static head + 3 m friction loss</td><td>15 m</td></tr>
+<tr><th scope="row">Hydraulic power</th><td>ρ g Q H = 1000 × 9.81 × (4 ÷ 3600) × 15</td><td>164 W</td></tr>
+<tr><th scope="row">Electrical power</th><td>164 W ÷ 0.45 motor and pump efficiency</td><td>363 W</td></tr>
+<tr><th scope="row">Panel rating</th><td>363 W ÷ 0.80 allowance for heat, dust and wiring</td><td>454 W</td></tr>
+</tbody></table>
+</section>
+
+<p class="end"><a href="index.html#work">All projects</a></p>
+</main>
+
+<footer id="contact"><div class="wrap"><strong>Eray Ozdemir, North York, Ontario</strong><a href="mailto:erayozdemirtr@gmail.com">erayozdemirtr@gmail.com</a><a href="https://www.linkedin.com/in/ozdemir-eray/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Hamfoter" target="_blank" rel="noopener">GitHub</a><a href="Eray-Ozdemir-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></div></footer>
+</body>
+</html>
