@@ -160,11 +160,18 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:8px 0;wid
 <p class="note">Study model, not for manufacture. Sheet thickness and cover size are assumed, and the latch, hinges, pressure ports and filter are representative.</p></div>
 </article>
 <article class="wide" id="turbofan">
-<button type="button" class="shot" data-full="img/turbofan-section.jpg"><img src="img/turbofan-section.jpg" width="1280" height="920" loading="lazy" alt="Section view of a turbofan engine model with a grey fan, blue low-pressure shaft, red high-pressure shaft and orange combustion chamber inside a clear casing"></button>
-<div><h3>Turbofan engine</h3><p>SolidWorks assembly of a two-shaft turbofan, modelled from the published drawings of <a href="https://www.ach3n.com/blog/turbofan" target="_blank" rel="noopener">A. Chen’s turbofan engine</a>. The engine design is A. Chen’s.</p>
+<button type="button" class="shot" data-full="img/turbofan-section.jpg"><img src="img/turbofan-section.jpg" width="1170" height="840" loading="lazy" alt="Section view of a turbofan engine model with a grey fan, blue low-pressure shaft, red high-pressure shaft and orange combustion chamber inside a clear casing"></button>
+<div><h3>Turbofan engine</h3><p>SolidWorks assembly of a two-shaft turbofan, modelled from the published drawings of <a href="https://www.ach3n.com/blog/turbofan" target="_blank" rel="noopener">A. Chen’s turbofan engine</a>. The engine design is A. Chen’s. The fan blade was revised from the reference after a <a href="#fan-test">strength test</a>.</p>
 <div class="row"><button type="button" class="btn go" style="font:inherit;font-weight:600;cursor:pointer" data-full="img/turbofan.jpg" data-alt="Turbofan engine model seen from the front at an angle, with the fan and core visible through a clear casing">See the full engine</button></div>
 <details><summary>Details</summary><ul><li>Seven parts: outer casing, fan, low-pressure shaft, high-pressure shaft, combustion chamber, fuel injector and exhaust duct</li><li>Casing 160 in long and 126 in at its widest, with a 107.5 in fan</li><li>In the section view, the low-pressure shaft is blue, the high-pressure shaft is red and the combustion chamber is orange</li><li>No interference between parts in the assembly</li></ul></details>
 <p class="note">Visual CAD model, not a working engine design. Blade profiles and some other dimensions are assumed or scaled from the drawings. Support struts, stator vanes and bearings are not modelled.</p></div>
+</article>
+<article class="wide" id="fan-test">
+<button type="button" class="shot" data-full="img/turbofan-fan-stress.jpg"><img src="img/turbofan-fan-stress.jpg" width="1500" height="1000" loading="lazy" alt="Stress plot of one fan blade and its hub section at 2,800 rpm. Stress peaks at 506 MPa in a small area at the blade root, on the trailing edge"></button>
+<div><h3>Turbofan fan strength test</h3><p>SolidWorks Simulation of the fan under rotation. The first fan did not pass: its peak stress at the blade root was above the yield strength. The revised fan stays below it.</p>
+<dl class="nums"><div><dt>peak stress</dt><dd>506 MPa</dd></div><div><dt>yield strength</dt><dd>827 MPa</dd></div><div><dt>safety factor</dt><dd>1.6</dd></div></dl>
+<details><summary>Details</summary><ul><li>Assumed material Ti-6Al-4V and assumed speed 2,800 rpm</li><li>At 120% speed, 713 MPa and a safety factor of 1.16</li><li>Revised blade: 0.35 in root fillet, rounded trailing edge, thinner towards the tip, and tip moved 1.4 in forward</li><li>Static analysis of one blade and a 10° section of the hub</li><li>A finer mesh changed the peak stress by about 2%</li></ul></details>
+<p class="note">Study example. Only the fan was tested, and only under rotation. Air load, vibration and fatigue are not included, so this does not show that a real engine would be safe.</p></div>
 </article>
 <div class="grid">
 <article class="item"><button type="button" class="shot" data-full="air-fan.jpg"><img src="img/fan.jpg" width="1200" height="848" loading="lazy" alt="Dimensioned drawing of a centrifugal fan with a 24-blade impeller"></button>
