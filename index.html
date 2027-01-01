@@ -159,6 +159,13 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:8px 0;wid
 <details><summary>Details</summary><ul><li>540 × 290 × 532 mm overall, with four Ø10 mm holes in each flange</li><li>Access cover on the underside for changing the filter</li><li>A3 sheet with front, right, bottom and isometric views</li></ul></details>
 <p class="note">Study model, not for manufacture. Sheet thickness and cover size are assumed, and the latch, hinges, pressure ports and filter are representative.</p></div>
 </article>
+<article class="wide" id="turbofan">
+<button type="button" class="shot" data-full="img/turbofan-section.jpg"><img src="img/turbofan-section.jpg" width="1280" height="920" loading="lazy" alt="Section view of a turbofan engine model with a grey fan, blue low-pressure shaft, red high-pressure shaft and orange combustion chamber inside a clear casing"></button>
+<div><h3>Turbofan engine</h3><p>SolidWorks assembly of a two-shaft turbofan, modelled from the published drawings of <a href="https://www.ach3n.com/blog/turbofan" target="_blank" rel="noopener">A. Chen’s turbofan engine</a>. The engine design is A. Chen’s.</p>
+<div class="row"><button type="button" class="btn go" style="font:inherit;font-weight:600;cursor:pointer" data-full="img/turbofan.jpg" data-alt="Turbofan engine model seen from the front at an angle, with the fan and core visible through a clear casing">See the full engine</button></div>
+<details><summary>Details</summary><ul><li>Seven parts: outer casing, fan, low-pressure shaft, high-pressure shaft, combustion chamber, fuel injector and exhaust duct</li><li>Casing 160 in long and 126 in at its widest, with a 107.5 in fan</li><li>In the section view, the low-pressure shaft is blue, the high-pressure shaft is red and the combustion chamber is orange</li><li>No interference between parts in the assembly</li></ul></details>
+<p class="note">Visual CAD model, not a working engine design. Blade profiles and some other dimensions are assumed or scaled from the drawings. Support struts, stator vanes and bearings are not modelled.</p></div>
+</article>
 <div class="grid">
 <article class="item"><button type="button" class="shot" data-full="air-fan.jpg"><img src="img/fan.jpg" width="1200" height="848" loading="lazy" alt="Dimensioned drawing of a centrifugal fan with a 24-blade impeller"></button>
 <h3>Centrifugal fan</h3><p>AutoCAD drawing of a 24-blade fan in its duct, with inlet and outlet filters. Drawn on A4 at 1:8.</p></article>
@@ -237,7 +244,7 @@ floors.forEach(b=>b.onclick=()=>{
 });
 
 const z=document.getElementById('zoom'), zi=z.querySelector('img');
-$$('[data-full]').forEach(b=>b.onclick=()=>{const t=b.querySelector('img');zi.src=b.dataset.full;zi.alt=t?t.alt:'2D plans of both house layouts';z.showModal()});
+$$('[data-full]').forEach(b=>b.onclick=()=>{const t=b.querySelector('img');zi.src=b.dataset.full;zi.alt=b.dataset.alt||(t?t.alt:'2D plans of both house layouts');z.showModal()});
 z.onclick=()=>z.close();
 }
 </script>
