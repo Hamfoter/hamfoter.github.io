@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
 <title>Eray Ozdemir, building systems portfolio</title>
 <meta name="description" content="HVAC, building automation and CAD projects by Eray Ozdemir, Building Systems Engineering Technician student at Seneca Polytechnic in Toronto.">
 <meta property="og:title" content="Eray Ozdemir, building systems portfolio">
@@ -72,8 +73,18 @@ nav .me{font:700 22px "Barlow Semi Condensed",Barlow,sans-serif}nav div div{disp
 .cat{padding-block:44px 52px}.cat[hidden]{display:none}
 .cat>header{border-top:4px solid var(--ink);padding-top:16px;margin-bottom:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 40px}
 .cat>header h2{font-size:clamp(28px,3vw,36px)}.cat>header p{color:var(--soft)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 40px}
-.item h3{margin:18px 0 8px}.item .links{margin-top:8px}
+.intro{color:var(--soft);margin-top:18px}
+.cards{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px}.cards[hidden],.intro[hidden],.cards li[hidden]{display:none}
+.cards a{display:block;color:var(--ink);text-decoration:none}.cards img{width:100%;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line);border-radius:4px;background:#fff}
+.cards b{display:block;margin-top:12px;font:600 21px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}.cards span{display:block;margin-top:4px;color:var(--soft);font-size:16px;line-height:1.35}
+.cards a:hover img{border-color:var(--supply)}.cards a:hover b{color:var(--supply);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:820px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.cards b{font-size:18px;margin-top:9px}.cards span{font-size:15px}}
+/* With JavaScript the project details open in a dialog instead of filling the page */
+.js .cat:not(#in-progress){display:none}
+#project{width:min(1100px,94vw);max-height:92dvh;overflow:auto;overscroll-behavior:contain;border-radius:6px;color:var(--ink)}
+#project .bar{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-end;background:#fff;border-bottom:1px solid var(--line)}
+#project .bar button{min-height:50px;padding:8px 24px;font:600 17px Barlow,sans-serif;border:0;background:#fff;color:var(--ink);cursor:pointer}#project .wide{margin:0;padding:24px}
+html:has(dialog[open]){overflow:hidden}
 .shot{display:block;width:100%;padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in}
 .shot img{width:100%;aspect-ratio:3/2;object-fit:contain}.shot:hover{border-color:var(--supply)}
 a.shot{cursor:pointer}
@@ -83,7 +94,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:8px 0;wid
 .wide{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start;margin-bottom:56px}.wide h3{margin:0 0 12px;font-size:32px}.wide .shot img{aspect-ratio:auto}.plan{background:#f2efe9}.wide .plan img{width:auto;max-height:600px;margin:auto}
 .wide .row{margin-top:20px}
 .note{color:var(--soft);font-size:16px;margin-top:12px}
-@media(max-width:820px){.cat>header,.grid,.wide{grid-template-columns:minmax(0,1fr)}.wide{gap:20px}}
+@media(max-width:820px){.cat>header,.wide{grid-template-columns:minmax(0,1fr)}.wide{gap:20px}}
 .floors{display:grid;margin-top:18px;border-top:1px solid var(--line)}
 .floors button{display:grid;grid-template-columns:58px 1fr auto;gap:8px;text-align:left;font:400 17px Barlow,sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);min-height:46px;padding:8px 10px;cursor:pointer}
 .floors button b{font-weight:600}.floors button:hover{background:var(--sky)}.floors button[aria-pressed=true]{background:var(--supply);color:#fff}
@@ -98,6 +109,21 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:8px 0;wid
 <button type="button" data-cat="mechanical" aria-pressed="false">Mechanical design</button>
 <button type="button" data-cat="in-progress" aria-pressed="false">Coming next</button>
 </div>
+<p class="intro" id="intro" aria-live="polite">Pick a project to see its drawings, 3D model and details.</p>
+<ul class="cards" id="cards">
+<li data-cat="building-systems"><a href="#office"><img src="img/office-3d.jpg" width="1200" height="800" loading="lazy" alt=""><b>200 m² office in 3D</b><span>Walk through the ducts and pipes</span></a></li>
+<li data-cat="building-systems"><a href="#floor-plan"><img src="img/m101.jpg" width="1200" height="800" loading="lazy" alt=""><b>Floor plan and outdoor air</b><span>Room layout and fresh air, AutoCAD</span></a></li>
+<li data-cat="building-systems"><a href="#supply-ducts"><img src="img/m102.jpg" width="1200" height="800" loading="lazy" alt=""><b>Supply duct layout</b><span>Ducts sized by equal friction</span></a></li>
+<li data-cat="building-systems"><a href="#loads"><img src="img/loads.jpg" width="1200" height="800" loading="lazy" alt=""><b>Heating and cooling loads</b><span>Room-by-room Excel workbook</span></a></li>
+<li data-cat="building-systems"><a href="#controls"><img src="img/m103.jpg" width="1200" height="800" loading="lazy" alt=""><b>Air handling unit controls</b><span>Schematic and control sequence</span></a></li>
+<li data-cat="architecture"><a href="#mpac"><img src="mp3.png" width="1200" height="800" loading="lazy" alt=""><b>6925 Century Avenue</b><span>Five-storey office floor plans</span></a></li>
+<li data-cat="architecture"><a href="#house-plan"><img src="img/house.jpg" width="1200" height="800" loading="lazy" alt=""><b>House plan, open or divided</b><span>One house in two layouts, 3D</span></a></li>
+<li data-cat="mechanical"><a href="#filter-box"><img src="img/filter-box.jpg" width="1200" height="800" loading="lazy" alt=""><b>Duct filter box</b><span>SolidWorks model and drawing</span></a></li>
+<li data-cat="mechanical"><a href="#turbofan"><img src="img/turbofan-section.jpg" width="1200" height="800" loading="lazy" alt=""><b>Turbofan engine</b><span>SolidWorks assembly, two shafts</span></a></li>
+<li data-cat="mechanical"><a href="#fan-test"><img src="img/turbofan-fan-stress.jpg" width="1200" height="800" loading="lazy" alt=""><b>Turbofan fan strength test</b><span>Stress simulation at 2,800 rpm</span></a></li>
+<li data-cat="mechanical"><a href="#centrifugal-fan"><img src="img/fan.jpg" width="1200" height="800" loading="lazy" alt=""><b>Centrifugal fan</b><span>24-blade fan, AutoCAD drawing</span></a></li>
+<li data-cat="mechanical"><a href="#solar-pump"><img src="img/pump.svg" width="1200" height="800" loading="lazy" alt=""><b>Solar-powered water pump</b><span>Irrigation pump, team project</span></a></li>
+</ul>
 
 <section class="cat" id="building-systems">
 <header><h2>HVAC and controls</h2><p>One 200 m² office taken from floor plan to loads, ducts and control sequence. These are concept and study drawings, not for construction.</p></header>
@@ -106,28 +132,39 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:8px 0;wid
 <div><h3>200 m² office in 3D</h3><p>The full office with supply ducts, diffusers, exhaust fans, hot and cold water, and drains. Turn HVAC and plumbing on or off, or walk through the rooms.</p>
 <div class="row"><a class="btn go" href="office-3d.html" target="_blank" rel="noopener">Open 3D model</a></div>
 <details><summary>What it includes</summary><ul><li>Supply ducts from the air handling unit, relief grilles, exhaust fans and sensors</li><li>Water heater, meter and backflow preventer</li><li>Sanitary drain, floor drains, cleanout and roof vents</li><li>Built with three.js from the AutoCAD plan</li></ul></details>
-<p class="note">Sheet M-101 shows the first layout with nine private offices. The 3D model, M-102 and the load workbook use the revised layout with five.</p></div>
+<p class="note">Sheet M-101 shows the first layout with nine private offices. The 3D model, M-102 and the load workbook use the revised layout with five. Concept and study drawings, not for construction.</p></div>
 </article>
-<div class="grid">
-<article class="item"><button type="button" class="shot" data-full="closed-office-plan.jpg"><img src="img/m101.jpg" width="1200" height="852" loading="lazy" alt="Floor plan with outdoor air, relief, exhaust and temperature sensor locations"></button>
-<h3>Floor plan and outdoor air</h3><p>Room layout with accessible washrooms and the outdoor air each room needs.</p>
+<article class="wide" id="floor-plan">
+<button type="button" class="shot" data-full="closed-office-plan.jpg"><img src="img/m101.jpg" width="1200" height="852" loading="lazy" alt="Floor plan with outdoor air, relief, exhaust and temperature sensor locations"></button>
+<div><h3>Floor plan and outdoor air</h3><p>Room layout with accessible washrooms and the outdoor air each room needs.</p>
 <div class="links"><a href="closed-office-M-101.pdf" target="_blank" rel="noopener">Sheet M-101 (PDF)</a></div>
-<details><summary>Details</summary><ul><li>Two barrier-free washrooms with 1500 mm turning circles</li><li>Supply, relief, exhaust and sensor locations</li><li>AutoCAD and AutoLISP, A3 at 1:100, Rev C</li></ul></details></article>
-<article class="item"><button type="button" class="shot" data-full="office-m102-plan.jpg"><img src="img/m102.jpg" width="1200" height="773" loading="lazy" alt="Supply duct layout with round ducts, diffusers and air handling unit"></button>
-<h3>Supply duct layout</h3><p>Ducts sized by the equal friction method from each room’s cooling load.</p>
+<details><summary>Details</summary><ul><li>Two barrier-free washrooms with 1500 mm turning circles</li><li>Supply, relief, exhaust and sensor locations</li><li>AutoCAD and AutoLISP, A3 at 1:100, Rev C</li></ul></details>
+<p class="note">Concept and study drawing, not for construction.</p></div>
+</article>
+<article class="wide" id="supply-ducts">
+<button type="button" class="shot" data-full="office-m102-plan.jpg"><img src="img/m102.jpg" width="1200" height="773" loading="lazy" alt="Supply duct layout with round ducts, diffusers and air handling unit"></button>
+<div><h3>Supply duct layout</h3><p>Ducts sized by the equal friction method from each room’s cooling load.</p>
 <dl class="nums"><div><dt>supply air</dt><dd>705 L/s</dd></div><div><dt>friction rate</dt><dd>1.0 Pa/m</dd></div><div><dt>main duct</dt><dd>Ø400 mm</dd></div></dl>
 <div class="links"><a href="office-M-102.pdf" target="_blank" rel="noopener">Sheet M-102 (PDF)</a><a href="office-M-102.dxf" download>AutoCAD file (DXF)</a></div>
-<details><summary>Details</summary><ul><li>Main steps down Ø400, Ø350, Ø300, with Ø150 to Ø200 branches</li><li>Up to 6 m/s in mains and 4.5 m/s in branches</li><li>Diffuser and equipment schedules, plenum return</li><li>Study example that I am redrawing in AutoCAD</li></ul></details></article>
-<article class="item"><button type="button" class="shot" data-full="office-loads-chart.png"><img src="img/loads.jpg" width="1200" height="744" loading="lazy" alt="Bar chart of heating and cooling load for each room"></button>
-<h3>Heating and cooling loads</h3><p>An Excel workbook that calculates each room under Toronto design conditions and feeds the duct sizes.</p>
+<details><summary>Details</summary><ul><li>Main steps down Ø400, Ø350, Ø300, with Ø150 to Ø200 branches</li><li>Up to 6 m/s in mains and 4.5 m/s in branches</li><li>Diffuser and equipment schedules, plenum return</li><li>Study example that I am redrawing in AutoCAD</li></ul></details>
+<p class="note">Concept and study drawing, not for construction.</p></div>
+</article>
+<article class="wide" id="loads">
+<button type="button" class="shot" data-full="office-loads-chart.png"><img src="img/loads.jpg" width="1200" height="744" loading="lazy" alt="Bar chart of heating and cooling load for each room"></button>
+<div><h3>Heating and cooling loads</h3><p>An Excel workbook that calculates each room under Toronto design conditions and feeds the duct sizes.</p>
 <dl class="nums"><div><dt>heating</dt><dd>10.4 kW</dd></div><div><dt>cooling coil</dt><dd>12.7 kW</dd></div><div><dt>formulas</dt><dd>538</dd></div></dl>
 <div class="links"><a href="Office_200m2_Loads.xlsx" download>Workbook (Excel)</a></div>
-<details><summary>Details</summary><ul><li>Walls, glass, roof, slab edge, infiltration and ventilation after the ERV</li><li>Solar by orientation, people, lighting and equipment</li><li>Outdoor air 112 L/s per ASHRAE 62.1</li><li>Study example; I am checking each input</li></ul></details></article>
-<article class="item"><button type="button" class="shot" data-full="office-m103-controls.jpg"><img src="img/m103.jpg" width="1200" height="1022" loading="lazy" alt="Air handling unit control schematic with points list and sequence of operations"></button>
-<h3>Air handling unit controls</h3><p>How sensors, dampers and valves work together to hold indoor conditions, with a points list and sequence of operations.</p>
+<details><summary>Details</summary><ul><li>Walls, glass, roof, slab edge, infiltration and ventilation after the ERV</li><li>Solar by orientation, people, lighting and equipment</li><li>Outdoor air 112 L/s per ASHRAE 62.1</li><li>Study example; I am checking each input</li></ul></details>
+<p class="note">Concept and study drawing, not for construction.</p></div>
+</article>
+<article class="wide" id="controls">
+<button type="button" class="shot" data-full="office-m103-controls.jpg"><img src="img/m103.jpg" width="1200" height="1022" loading="lazy" alt="Air handling unit control schematic with points list and sequence of operations"></button>
+<div><h3>Air handling unit controls</h3><p>How sensors, dampers and valves work together to hold indoor conditions, with a points list and sequence of operations.</p>
 <div class="links"><a href="office-M-103.pdf" target="_blank" rel="noopener">Sheet M-103 (PDF)</a></div>
-<details><summary>Details</summary><ul><li>ERV wheel, MERV 13 filter, hot-water coil, two-stage DX cooling and VFD fan</li><li>Points list for a BACnet DDC controller</li><li>CO₂ demand control, economizer and supply-air reset</li><li>Freezestat and smoke detector safeties, night set-back</li><li>Study example</li></ul></details></article>
-</div></section>
+<details><summary>Details</summary><ul><li>ERV wheel, MERV 13 filter, hot-water coil, two-stage DX cooling and VFD fan</li><li>Points list for a BACnet DDC controller</li><li>CO₂ demand control, economizer and supply-air reset</li><li>Freezestat and smoke detector safeties, night set-back</li><li>Study example</li></ul></details>
+<p class="note">Concept and study drawing, not for construction.</p></div>
+</article>
+</section>
 
 <section class="cat" id="architecture">
 <header><h2>Floor plans</h2><p>Office and house layouts drawn in AutoCAD, each with a 3D model.</p></header>
@@ -143,7 +180,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:8px 0;wid
 </div>
 <div class="row"><a class="btn go" href="mpac-tower-3d.html" target="_blank" rel="noopener">Open 3D model</a><a class="btn" id="mp-pdf" href="MPAC_A-103.pdf" target="_blank" rel="noopener">A-103 (PDF)</a></div></div>
 </article>
-<article class="wide" style="margin-bottom:0">
+<article class="wide" id="house-plan">
 <a class="shot" href="house-plan-3d/" target="_blank" rel="noopener"><img src="img/house.jpg" width="1200" height="771" loading="lazy" alt="Two cutaway house models side by side, one open plan and one divided into rooms"></a>
 <div><h3>House plan, open or divided</h3><p>The same 7.2 × 10 m house in two layouts, to compare an open plan with separate kitchen, dining and living rooms.</p>
 <div class="row"><a class="btn go" href="house-plan-3d/" target="_blank" rel="noopener">Open 3D model</a><button type="button" class="btn" style="font:inherit;font-weight:600;cursor:pointer" data-full="house-plan-3d/img/house_plan_2D.png">See 2D plans</button></div>
@@ -173,13 +210,16 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:8px 0;wid
 <details><summary>Details</summary><ul><li>Assumed material Ti-6Al-4V and assumed speed 2,800 rpm</li><li>At 120% speed, 713 MPa and a safety factor of 1.16</li><li>Revised blade: 0.35 in root fillet, rounded trailing edge, thinner towards the tip, and tip moved 1.4 in forward</li><li>Static analysis of one blade and a 10° section of the hub</li><li>A finer mesh changed the peak stress by about 2%</li></ul></details>
 <p class="note">Study example. Only the fan was tested, and only under rotation. Air load, vibration and fatigue are not included, so this does not show that a real engine would be safe.</p></div>
 </article>
-<div class="grid">
-<article class="item"><button type="button" class="shot" data-full="air-fan.jpg"><img src="img/fan.jpg" width="1200" height="848" loading="lazy" alt="Dimensioned drawing of a centrifugal fan with a 24-blade impeller"></button>
-<h3>Centrifugal fan</h3><p>AutoCAD drawing of a 24-blade fan in its duct, with inlet and outlet filters. Drawn on A4 at 1:8.</p></article>
-<article class="item"><a class="shot" href="pump.html"><img src="img/pump.svg" width="960" height="640" loading="lazy" alt="Illustrative side view of a solar panel, pump, water source and irrigation line"></a>
-<h3>Solar-powered water pump</h3><p>Irrigation pump that runs on solar power. I led the four-student design team at Beykent University and used AutoCAD for design and ANSYS for simulation. The diagram is illustrative.</p>
-<div class="links"><a href="pump.html">See the pump project</a></div></article>
-</div></section>
+<article class="wide" id="centrifugal-fan">
+<button type="button" class="shot" data-full="air-fan.jpg"><img src="img/fan.jpg" width="1200" height="848" loading="lazy" alt="Dimensioned drawing of a centrifugal fan with a 24-blade impeller"></button>
+<div><h3>Centrifugal fan</h3><p>AutoCAD drawing of a 24-blade fan in its duct, with inlet and outlet filters. Drawn on A4 at 1:8.</p></div>
+</article>
+<article class="wide" id="solar-pump">
+<a class="shot" href="pump.html"><img src="img/pump.svg" width="960" height="640" loading="lazy" alt="Illustrative side view of a solar panel, pump, water source and irrigation line"></a>
+<div><h3>Solar-powered water pump</h3><p>Irrigation pump that runs on solar power. I led the four-student design team at Beykent University and used AutoCAD for design and ANSYS for simulation. The diagram is illustrative.</p>
+<div class="links"><a href="pump.html">See the pump project</a></div></div>
+</article>
+</section>
 
 <style>
 #in-progress ul{list-style:none;margin:0;padding:0}
@@ -227,19 +267,53 @@ footer{background:var(--ink);color:#fff}footer .wrap{padding-block:72px 32px}foo
 footer .mail{display:inline-block;font:700 clamp(25px,5vw,54px)/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin:18px 0 14px;overflow-wrap:anywhere;text-underline-offset:.12em;text-decoration-thickness:2px}
 footer small{display:block;font-size:15px;margin-top:48px;color:#b9cddd}
 dialog{border:0;padding:0;margin:auto;max-width:96vw;max-height:94vh;background:#fff}dialog::backdrop{background:rgba(6,24,40,.88)}
-dialog img{max-width:96vw;max-height:calc(94vh - 54px)}dialog button{display:block;width:100%;min-height:54px;font:600 17px Barlow,sans-serif;border:0;background:#fff;color:var(--ink);cursor:pointer}
+#zoom img{max-width:96vw;max-height:calc(94vh - 54px)}#zoom button{display:block;width:100%;min-height:54px;font:600 17px Barlow,sans-serif;border:0;background:#fff;color:var(--ink);cursor:pointer}
 </style>
 <footer id="contact"><div class="wrap"><h2>Contact</h2><a class="mail" href="mailto:erayozdemirtr@gmail.com">erayozdemirtr@gmail.com</a>
 <div class="links"><a href="https://www.linkedin.com/in/ozdemir-eray/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Hamfoter" target="_blank" rel="noopener">GitHub</a><a href="Eray-Ozdemir-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></div>
 <small>© 2026 Eray Ozdemir. North York, Ontario.</small></div></footer>
+<dialog id="project"><div class="bar"><button type="button">Close</button></div><div id="project-body"></div></dialog>
 <dialog id="zoom" aria-label="Enlarged drawing"><button type="button">Close</button><img alt=""></dialog>
 
 <script>
 {
-const $$=s=>[...document.querySelectorAll(s)], cats=$$('.cat'), tabs=$$('.filter button');
-const show=c=>{tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===c));cats.forEach(s=>s.hidden=c!=='all'&&s.id!==c)};
+const $$=s=>[...document.querySelectorAll(s)], $=id=>document.getElementById(id), tabs=$$('.filter button');
+const intros={all:$('intro').textContent};$$('.cat').forEach(c=>intros[c.id]=c.querySelector('header p').textContent);
+const show=c=>{
+  tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===c));
+  $$('.cards li').forEach(l=>l.hidden=c!=='all'&&l.dataset.cat!==c);
+  $('cards').hidden=$('intro').hidden=c==='in-progress';
+  $('intro').textContent=intros[c];
+  $('in-progress').hidden=c!=='all'&&c!=='in-progress';
+};
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.cat));
-document.querySelector('a[href="#filter-box"]').onclick=()=>show('all');
+
+// The address (#turbofan, #fan-test, ...) decides which project is open, so links and the Back button work
+const box=$('project'), body=$('project-body'), projects=new Map($$('.cat article').map(a=>[a.id,a]));
+const sync=()=>{
+  const id=location.hash.slice(1), a=projects.get(id);
+  if(!a){if(box.open)box.close();if(id&&id!=='all'&&id!=='in-progress'&&intros[id]){show(id);$('work').scrollIntoView()}return}
+  body.replaceChildren(a);box.setAttribute('aria-label',a.querySelector('h3').textContent);
+  if(!box.open)box.showModal();
+  box.scrollTop=0;
+};
+const shut=()=>{
+  if(history.state&&history.state.project)history.back();
+  else{history.replaceState(null,'',location.pathname+location.search);sync()}
+};
+document.addEventListener('click',e=>{
+  const l=e.target.closest('a[href^="#"]');
+  if(!l||!projects.has(l.hash.slice(1))||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();
+  if(box.open)history.replaceState(history.state,'',l.hash);else history.pushState({project:true},'',l.hash);
+  sync();
+});
+addEventListener('popstate',sync);
+box.querySelector('.bar button').onclick=shut;
+box.addEventListener('cancel',e=>{if(e.target===box){e.preventDefault();shut()}});
+box.addEventListener('click',e=>{if(e.target===box)shut()});
+if(projects.has(location.hash.slice(1)))$('work').scrollIntoView();
+sync();
 
 const floors=$$('.floors button'), img=document.getElementById('mp-img'), pdf=document.getElementById('mp-pdf'), view=document.getElementById('mp-view');
 const base=pdf.getAttribute('href').replace(/3\.pdf$/,'');
